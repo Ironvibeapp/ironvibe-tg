@@ -997,7 +997,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get instructionPreviousHintsDesc =>
-      'Charge et répétitions de la dernière fois s\'affichent en gris — un palier à battre, pas une série déjà notée. Seuls les chiffres que vous tapez vont dans l\'historique.';
+      'Charge, répétitions et RIR de la dernière fois s\'affichent en gris — un palier à battre, pas une série déjà notée. Seuls les chiffres que vous tapez vont dans l\'historique.';
 
   @override
   String get instructionExerciseNoteTitle => 'Note d\'exercice';
@@ -1445,14 +1445,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get instructionTrainerPlanDesc =>
-      'Pour une date future, exercices et note se préparent à l\'avance et s\'enregistrent sans terminer l\'entraînement. Charge et répétitions de la dernière fois arrivent en indices gris. Seules les séances terminées vont dans l\'historique.';
+      'Pour une date future, exercices et note se préparent à l\'avance et s\'enregistrent sans terminer l\'entraînement. Charge, répétitions et RIR de la dernière fois arrivent en indices gris. Seules les séances terminées vont dans l\'historique.';
 
   @override
   String get instructionTrainerRepeatTitle => 'Répéter la dernière';
 
   @override
   String get instructionTrainerRepeatDesc =>
-      'Depuis le profil client, ou via l\'interrupteur à l\'ajout d\'une séance au calendrier. S\'il n\'y a qu\'une séance passée, elle est répétée. S\'il y en a plusieurs, vous choisissez parmi les cinq dernières : triées par la note, que vous pouvez aussi chercher. On copie la composition d\'exercices ; charge et répétitions viennent en indices gris, pas en séries toutes faites.';
+      'Depuis le profil client, ou via l\'interrupteur à l\'ajout d\'une séance au calendrier. S\'il n\'y a qu\'une séance passée, elle est répétée. S\'il y en a plusieurs, vous choisissez parmi les cinq dernières : triées par la note, que vous pouvez aussi chercher. On copie la composition d\'exercices ; charge, répétitions et RIR viennent en indices gris, pas en séries toutes faites.';
 
   @override
   String get instructionPrintSessionTitle => 'Imprimer la séance';

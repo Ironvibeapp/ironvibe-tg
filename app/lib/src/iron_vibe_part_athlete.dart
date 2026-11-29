@@ -274,7 +274,7 @@ class WorkoutSessionScreen extends StatefulWidget {
   final List<String>? initialExerciseNames;
   final List<ExerciseLog>? initialExercises;
 
-  /// When true, last-session weight/reps are shown as grey hints, not filled in.
+  /// When true, last-session weight, reps, and RIR are shown as grey hints, not filled in.
   final bool previousSetsAsHints;
 
   const WorkoutSessionScreen({
@@ -1056,7 +1056,6 @@ class _CalendarScreenState extends State<CalendarScreen> {
   @override
   Widget build(BuildContext context) {
     final workouts = _getWorkoutsForDate(_selectedDate);
-    final pal = IronVibePalette.of(context);
 
     return Scaffold(
       body: SafeArea(
@@ -1081,35 +1080,16 @@ class _CalendarScreenState extends State<CalendarScreen> {
               ),
             ),
             SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  vertical: 8,
-                  horizontal: 16,
-                ),
-                child: TextButton(
-                  onPressed: _openDatePicker,
-                  style: TextButton.styleFrom(
-                    foregroundColor: pal.textPrimary,
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 8,
-                      horizontal: 16,
-                    ),
-                  ),
-                  child: Text(
+              child: ironVibeCalendarMonthButton(
+                context: context,
+                label:
                     '${_monthNames(context)[_focusedMonth.month - 1]} ${_focusedMonth.year}',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.2,
-                      color: pal.textPrimary,
-                    ),
-                  ),
-                ),
+                onPressed: _openDatePicker,
               ),
             ),
             SliverToBoxAdapter(child: _buildCalendarGrid()),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
               sliver: SliverToBoxAdapter(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1139,24 +1119,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
   }
 
   Widget _buildCalendarGrid() {
-    final pal = IronVibePalette.of(context);
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-      child: Center(
-        child: Container(
-          width: kIronVibeCalendarGridWidth,
-          clipBehavior: Clip.antiAlias,
-          decoration: ironVibeElevatedCardDecoration(pal),
-          child: SizedBox(
-            height: kIronVibeCalendarGridHeight,
-            child: _IronVibeMonthPageView(
-              month: _focusedMonth,
-              onMonthChanged: _onCalendarMonthChanged,
-              monthBuilder: (context, month) => _calendarGridForMonth(month),
-            ),
-          ),
-        ),
-      ),
+    return ironVibeCalendarCard(
+      context: context,
+      month: _focusedMonth,
+      onMonthChanged: _onCalendarMonthChanged,
+      monthBuilder: (context, month) => _calendarGridForMonth(month),
     );
   }
 
@@ -1189,7 +1156,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
         return _ironVibeCalendarDayCell(
           context,
+          key: ValueKey(date),
           day: day,
+          isWeekend: date.weekday >= DateTime.saturday,
           isSelected: isSelected,
           hasMark: hasWorkout,
           onTap: () {

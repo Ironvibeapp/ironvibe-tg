@@ -964,35 +964,16 @@ class _TrainerScreenState extends State<TrainerScreen> {
               ),
             ),
             SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  vertical: 8,
-                  horizontal: 16,
-                ),
-                child: TextButton(
-                  onPressed: _pickMonthYear,
-                  style: TextButton.styleFrom(
-                    foregroundColor: pal.textPrimary,
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 8,
-                      horizontal: 16,
-                    ),
-                  ),
-                  child: Text(
+              child: ironVibeCalendarMonthButton(
+                context: context,
+                label:
                     '${_monthNames(context)[_focusedMonth.month - 1]} ${_focusedMonth.year}',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.2,
-                      color: pal.textPrimary,
-                    ),
-                  ),
-                ),
+                onPressed: _pickMonthYear,
               ),
             ),
             SliverToBoxAdapter(child: _buildCalendar()),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
               sliver: SliverToBoxAdapter(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1052,24 +1033,11 @@ class _TrainerScreenState extends State<TrainerScreen> {
   }
 
   Widget _buildCalendar() {
-    final pal = IronVibePalette.of(context);
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-      child: Center(
-        child: Container(
-          width: kIronVibeCalendarGridWidth,
-          clipBehavior: Clip.antiAlias,
-          decoration: ironVibeElevatedCardDecoration(pal),
-          child: SizedBox(
-            height: kIronVibeCalendarGridHeight,
-            child: _IronVibeMonthPageView(
-              month: _focusedMonth,
-              onMonthChanged: _onCalendarMonthChanged,
-              monthBuilder: (context, month) => _calendarGridForMonth(month),
-            ),
-          ),
-        ),
-      ),
+    return ironVibeCalendarCard(
+      context: context,
+      month: _focusedMonth,
+      onMonthChanged: _onCalendarMonthChanged,
+      monthBuilder: (context, month) => _calendarGridForMonth(month),
     );
   }
 
@@ -1101,7 +1069,9 @@ class _TrainerScreenState extends State<TrainerScreen> {
 
         return _ironVibeCalendarDayCell(
           context,
+          key: ValueKey(date),
           day: day,
+          isWeekend: date.weekday >= DateTime.saturday,
           isSelected: isSelected,
           hasMark: hasSession,
           onTap: () {

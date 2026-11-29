@@ -997,7 +997,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get instructionPreviousHintsDesc =>
-      'Gewicht und Wiederholungen vom letzten Mal stehen grau da — als Ziel, das du überbieten sollst, nicht als eingetragener Satz. In den Verlauf kommen nur Zahlen, die du selbst tippst.';
+      'Gewicht, Wiederholungen und RIR vom letzten Mal stehen grau da — als Ziel, das du überbieten sollst, nicht als eingetragener Satz. In den Verlauf kommen nur Zahlen, die du selbst tippst.';
 
   @override
   String get instructionExerciseNoteTitle => 'Übungsnotiz';
@@ -1445,14 +1445,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get instructionTrainerPlanDesc =>
-      'Für ein zukünftiges Datum kannst du Übungen und Notiz vorab setzen und speichern, ohne das Training zu beenden. Letzte Gewichte und Wiederholungen kommen als graue Hinweise. In den Verlauf kommen nur abgeschlossene Einheiten.';
+      'Für ein zukünftiges Datum kannst du Übungen und Notiz vorab setzen und speichern, ohne das Training zu beenden. Letzte Gewichte, Wiederholungen und RIR kommen als graue Hinweise. In den Verlauf kommen nur abgeschlossene Einheiten.';
 
   @override
   String get instructionTrainerRepeatTitle => 'Letztes wiederholen';
 
   @override
   String get instructionTrainerRepeatDesc =>
-      'Aus dem Kundenprofil oder per Schalter beim Hinzufügen im Kalender. Gibt es nur ein vergangenes Training, wird dieses wiederholt. Bei mehreren wählst du aus den letzten fünf: sortiert nach der Notiz, und danach lässt sich auch suchen. Kopiert wird die Übungsauswahl; Gewicht und Wiederholungen kommen als graue Hinweise, nicht als fertige Sätze.';
+      'Aus dem Kundenprofil oder per Schalter beim Hinzufügen im Kalender. Gibt es nur ein vergangenes Training, wird dieses wiederholt. Bei mehreren wählst du aus den letzten fünf: sortiert nach der Notiz, und danach lässt sich auch suchen. Kopiert wird die Übungsauswahl; Gewicht, Wiederholungen und RIR kommen als graue Hinweise, nicht als fertige Sätze.';
 
   @override
   String get instructionPrintSessionTitle => 'Einheit drucken';

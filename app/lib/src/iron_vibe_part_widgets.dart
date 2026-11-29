@@ -17,15 +17,21 @@ ExerciseData ironVibeExerciseDataFromLog(ExerciseLog log) {
   );
 }
 
-/// Same set count as [log], but weight/reps stay empty and the last session
-/// values are shown as grey hints — a target to beat, not a finished set.
+/// Same set count as [log], but weight, reps, and RIR stay empty and the last
+/// session values are shown as grey hints — a target to beat, not a finished set.
 ExerciseData ironVibeExerciseDataFromPreviousAsHints(ExerciseLog log) {
   final sets = <SetData>[];
   for (final s in log.sets) {
     if (s.isCardio || log.isCardio) {
       sets.add(SetData(d: s.duration, i: s.intensity));
     } else {
-      sets.add(SetData(hintWeight: s.weight.trim(), hintReps: s.reps.trim()));
+      sets.add(
+        SetData(
+          hintWeight: s.weight.trim(),
+          hintReps: s.reps.trim(),
+          hintRir: normalizeRirStored(s.rir),
+        ),
+      );
     }
   }
   return ExerciseData(
@@ -35,7 +41,7 @@ ExerciseData ironVibeExerciseDataFromPreviousAsHints(ExerciseLog log) {
   );
 }
 
-/// Planned block: keep the planned set count, show last logged weight/reps as hints.
+/// Planned block: keep the planned set count, show last logged weight, reps, and RIR as hints.
 ExerciseData ironVibeExerciseDataPlannedWithHints({
   required ExerciseLog planned,
   required ExerciseLog lastLogged,
@@ -62,6 +68,7 @@ ExerciseData ironVibeExerciseDataPlannedWithHints({
       SetData(
         hintWeight: hint?.weight.trim() ?? '',
         hintReps: hint?.reps.trim() ?? '',
+        hintRir: normalizeRirStored(hint?.rir ?? ''),
       ),
     );
   }
@@ -111,15 +118,26 @@ bool ironVibeApplyClientPreviousSetHints({
     final ri = existing?.rir.text ?? '';
     final hintW = typedW.isEmpty ? (hint?.weight.trim() ?? '') : '';
     final hintR = typedR.isEmpty ? (hint?.reps.trim() ?? '') : '';
+    final hintRi = normalizeRirStored(ri).isEmpty
+        ? normalizeRirStored(hint?.rir ?? '')
+        : '';
     if (existing == null ||
         existing.weight.text != typedW ||
         existing.reps.text != typedR ||
         existing.hintWeight != hintW ||
-        existing.hintReps != hintR) {
+        existing.hintReps != hintR ||
+        existing.hintRir != hintRi) {
       changed = true;
     }
     next.add(
-      SetData(w: typedW, r: typedR, ri: ri, hintWeight: hintW, hintReps: hintR),
+      SetData(
+        w: typedW,
+        r: typedR,
+        ri: ri,
+        hintWeight: hintW,
+        hintReps: hintR,
+        hintRir: hintRi,
+      ),
     );
   }
   if (!changed) return false;
@@ -146,7 +164,11 @@ SetData ironVibeClientHintedSetAt({
   if (index < 0 || index >= last.sets.length) return SetData();
   final s = last.sets[index];
   if (s.isCardio || !ironVibeSetLogHasLoggedData(s)) return SetData();
-  return SetData(hintWeight: s.weight.trim(), hintReps: s.reps.trim());
+  return SetData(
+    hintWeight: s.weight.trim(),
+    hintReps: s.reps.trim(),
+    hintRir: normalizeRirStored(s.rir),
+  );
 }
 
 class ExerciseData {
@@ -176,6 +198,7 @@ class SetData {
   final TextEditingController intensity = TextEditingController();
   final String hintWeight;
   final String hintReps;
+  final String hintRir;
 
   SetData({
     String w = '',
@@ -185,7 +208,8 @@ class SetData {
     String i = '',
     this.hintWeight = '',
     this.hintReps = '',
-  }) {
+    String hintRir = '',
+  }) : hintRir = normalizeRirStored(hintRir) {
     weight.text = w;
     reps.text = r;
     rir.text = normalizeRirStored(ri);
@@ -266,6 +290,7 @@ Map<String, dynamic> ironVibeSetDataToDraftJson(SetData s) => {
   'intensity': s.intensity.text,
   if (s.hintWeight.isNotEmpty) 'hintWeight': s.hintWeight,
   if (s.hintReps.isNotEmpty) 'hintReps': s.hintReps,
+  if (s.hintRir.isNotEmpty) 'hintRir': s.hintRir,
 };
 
 SetData ironVibeSetDataFromDraftJson(Map<String, dynamic> json) => SetData(
@@ -276,6 +301,7 @@ SetData ironVibeSetDataFromDraftJson(Map<String, dynamic> json) => SetData(
   i: _jsonString(json['intensity']),
   hintWeight: _jsonString(json['hintWeight']),
   hintReps: _jsonString(json['hintReps']),
+  hintRir: normalizeRirStored(_jsonString(json['hintRir'])),
 );
 
 Map<String, dynamic> ironVibeExerciseDataToDraftJson(ExerciseData ex) => {
@@ -1540,13 +1566,23 @@ class _SetRowState extends State<SetRow> {
     );
   }
 
+  /// Last session's weight, reps, and RIR. Paler than typed numbers.
+  Color _previousHintColor(IronVibePalette pal) {
+    return pal.brightness == Brightness.dark
+        ? const Color(0xFF5E6672)
+        : const Color(0xFF9AA3B2);
+  }
+
   Widget _buildRirDropdown(IronVibePalette pal) {
     final stored = normalizeRirStored(widget.data.rir.text);
+    final hint = normalizeRirStored(widget.data.hintRir);
     final itemValues = <String>[kRirUnsetDisplay, ..._rirValues];
     if (stored.isNotEmpty && !itemValues.contains(stored)) {
       itemValues.insert(1, stored);
     }
     final selected = stored.isEmpty ? kRirUnsetDisplay : stored;
+    final showHint = stored.isEmpty && hint.isNotEmpty;
+    final ghost = _previousHintColor(pal);
     return Container(
       height: 40,
       padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -1562,6 +1598,25 @@ class _SetRowState extends State<SetRow> {
           dropdownColor: pal.dropdown,
           style: TextStyle(color: pal.textPrimary, fontSize: 14),
           icon: Icon(Icons.arrow_drop_down, color: pal.textSecondary),
+          selectedItemBuilder: showHint
+              ? (context) {
+                  return [
+                    for (final v in itemValues)
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(
+                          v == kRirUnsetDisplay ? hint : v,
+                          style: TextStyle(
+                            color: v == kRirUnsetDisplay
+                                ? ghost
+                                : pal.textPrimary,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ),
+                  ];
+                }
+              : null,
           items: itemValues.map((String v) {
             return DropdownMenuItem<String>(
               value: v,
@@ -1943,7 +1998,7 @@ class ExerciseCard extends StatefulWidget {
   /// Долгое нажатие или нажатие на ручку в шапке: порядок упражнений этой сессии.
   final VoidCallback? onRequestReorder;
 
-  /// Client live/plan: last logged weight/reps as grey hints. Off in personal mode and history.
+  /// Client live/plan: last logged weight, reps, and RIR as grey hints. Off in personal mode and history.
   final bool previousSetsAsHints;
 
   /// Current trainer session, excluded when looking up the client's previous log.

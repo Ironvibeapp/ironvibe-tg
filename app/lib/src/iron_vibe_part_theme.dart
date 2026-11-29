@@ -485,11 +485,60 @@ ThemeData ironVibeBuildTheme(Brightness brightness) {
   );
 }
 
-/// Календарь: единый размер сетки (экран «тренирую других»).
+/// Календарь спортсмена и тренера: одна ширина, неделя с понедельника.
+/// Высота считается по числу недель, без пустой полосы под последним рядом.
 const double kIronVibeCalendarGridWidth = 350;
-const double kIronVibeCalendarGridHeight = 340;
-const EdgeInsets kIronVibeCalendarGridPadding = EdgeInsets.all(10);
-const double kIronVibeCalendarCellSpacing = 4;
+const EdgeInsets kIronVibeCalendarGridPadding = EdgeInsets.fromLTRB(8, 2, 8, 8);
+const double kIronVibeCalendarCellSpacing = 3;
+const Color _kIronVibeCalendarWeekendLight = Color(0xFFD32F2F);
+const Color _kIronVibeCalendarWeekendDark = Color(0xFFFF5252);
+
+/// Понедельник → воскресенье. Порядок совпадает с колонками сетки.
+const Map<String, List<String>> _kIronVibeCalendarWeekdayLabels = {
+  'ru': ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'],
+  'uk': ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'],
+  'en': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+  'de': ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
+  'es': ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'],
+  'fr': ['Lu', 'Ma', 'Me', 'Je', 'Ve', 'Sa', 'Di'],
+  'it': ['Lu', 'Ma', 'Me', 'Gi', 'Ve', 'Sa', 'Do'],
+  'pt': ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'],
+  'pl': ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'],
+  'zh': ['一', '二', '三', '四', '五', '六', '日'],
+  'ar': ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح'],
+  'hi': ['सो', 'मं', 'बु', 'गु', 'शु', 'श', 'र'],
+};
+
+Color ironVibeCalendarWeekendColor(IronVibePalette pal) {
+  return pal.brightness == Brightness.dark
+      ? _kIronVibeCalendarWeekendDark
+      : _kIronVibeCalendarWeekendLight;
+}
+
+List<String> ironVibeCalendarWeekdayLabels(Locale locale) {
+  return _kIronVibeCalendarWeekdayLabels[locale.languageCode] ??
+      _kIronVibeCalendarWeekdayLabels['en']!;
+}
+
+int ironVibeCalendarWeekRows(DateTime month) {
+  final days = DateTime(month.year, month.month + 1, 0).day;
+  final leading = DateTime(month.year, month.month, 1).weekday - 1;
+  return ((leading + days) / 7).ceil();
+}
+
+double ironVibeCalendarMonthHeight(DateTime month, double gridWidth) {
+  final rows = ironVibeCalendarWeekRows(month);
+  final inner = gridWidth - kIronVibeCalendarGridPadding.horizontal;
+  final gaps = kIronVibeCalendarCellSpacing * 6;
+  final cell = inner > gaps ? (inner - gaps) / 7 : 0.0;
+  if (rows <= 0 || cell <= 0) return kIronVibeCalendarGridPadding.vertical;
+  // Запас на округление ячеек сетки, чтобы последний ряд не обрезало.
+  return kIronVibeCalendarGridPadding.vertical +
+      rows * cell +
+      (rows - 1) * kIronVibeCalendarCellSpacing +
+      2;
+}
+
 const int _kIronVibeCalendarMinYear = 2020;
 const int _kIronVibeCalendarMaxYear = 2032;
 
@@ -514,11 +563,13 @@ DateTime ironVibeAlignSelectedDateToMonth(DateTime selected, DateTime month) {
 
 class _IronVibeMonthPageView extends StatefulWidget {
   final DateTime month;
+  final double gridWidth;
   final ValueChanged<DateTime> onMonthChanged;
   final Widget Function(BuildContext context, DateTime month) monthBuilder;
 
   const _IronVibeMonthPageView({
     required this.month,
+    required this.gridWidth,
     required this.onMonthChanged,
     required this.monthBuilder,
   });
@@ -530,57 +581,120 @@ class _IronVibeMonthPageView extends StatefulWidget {
 class _IronVibeMonthPageViewState extends State<_IronVibeMonthPageView> {
   late final PageController _controller;
   late int _page;
+  late double _height;
+  Duration _heightDuration = Duration.zero;
+  bool _jumping = false;
+
+  double _heightFor(double page) {
+    final left = ironVibeCalendarMonthHeight(
+      _ironVibeMonthFromPageIndex(page.floor()),
+      widget.gridWidth,
+    );
+    final right = ironVibeCalendarMonthHeight(
+      _ironVibeMonthFromPageIndex(page.ceil()),
+      widget.gridWidth,
+    );
+    return math.max(left, right);
+  }
 
   @override
   void initState() {
     super.initState();
     _page = _ironVibeMonthPageIndex(widget.month);
+    _height = ironVibeCalendarMonthHeight(widget.month, widget.gridWidth);
     _controller = PageController(initialPage: _page);
+    _controller.addListener(_onPageScroll);
+  }
+
+  void _onPageScroll() {
+    if (_jumping || !_controller.hasClients) return;
+    final page = _controller.page;
+    if (page == null) return;
+    final next = _heightFor(page);
+    if ((next - _height).abs() < 0.5) return;
+    setState(() {
+      _heightDuration = next > _height
+          ? Duration.zero
+          : const Duration(milliseconds: 180);
+      _height = next;
+    });
   }
 
   @override
   void didUpdateWidget(covariant _IronVibeMonthPageView oldWidget) {
     super.didUpdateWidget(oldWidget);
     final next = _ironVibeMonthPageIndex(widget.month);
-    if (next == _page || !_controller.hasClients) return;
-    _page = next;
-    _controller.jumpToPage(next);
+    final monthChanged = next != _ironVibeMonthPageIndex(oldWidget.month);
+    if (monthChanged && next != _page && _controller.hasClients) {
+      _page = next;
+      _jumping = true;
+      _controller.jumpToPage(next);
+      _jumping = false;
+      _heightDuration = Duration.zero;
+      _height = ironVibeCalendarMonthHeight(widget.month, widget.gridWidth);
+      return;
+    }
+    if (widget.gridWidth != oldWidget.gridWidth) {
+      _heightDuration = Duration.zero;
+      final page = _controller.hasClients
+          ? (_controller.page ?? _page.toDouble())
+          : _page.toDouble();
+      _height = _heightFor(page);
+    }
   }
 
   @override
   void dispose() {
+    _controller.removeListener(_onPageScroll);
     _controller.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return PageView.builder(
-      controller: _controller,
-      itemCount: _ironVibeMonthPageCount(),
-      onPageChanged: (index) {
-        _page = index;
-        widget.onMonthChanged(_ironVibeMonthFromPageIndex(index));
-      },
-      itemBuilder: (context, index) {
-        return widget.monthBuilder(
-          context,
-          _ironVibeMonthFromPageIndex(index),
-        );
-      },
+    return AnimatedContainer(
+      duration: _heightDuration,
+      curve: Curves.easeOutCubic,
+      height: _height,
+      alignment: Alignment.topCenter,
+      child: PageView.builder(
+        controller: _controller,
+        itemCount: _ironVibeMonthPageCount(),
+        onPageChanged: (index) {
+          _page = index;
+          widget.onMonthChanged(_ironVibeMonthFromPageIndex(index));
+        },
+        itemBuilder: (context, index) {
+          return widget.monthBuilder(
+            context,
+            _ironVibeMonthFromPageIndex(index),
+          );
+        },
+      ),
     );
   }
 }
 
 Widget _ironVibeCalendarDayCell(
   BuildContext context, {
+  Key? key,
   required int day,
+  required bool isWeekend,
   required bool isSelected,
   required bool hasMark,
   required VoidCallback onTap,
 }) {
   final pal = IronVibePalette.of(context);
+  final Color numberColor;
+  if (isWeekend) {
+    numberColor = ironVibeCalendarWeekendColor(pal);
+  } else if (isSelected) {
+    numberColor = pal.calendarDayText;
+  } else {
+    numberColor = pal.calendarDayTextMuted;
+  }
   return GestureDetector(
+    key: key,
     onTap: onTap,
     behavior: HitTestBehavior.opaque,
     child: Container(
@@ -596,9 +710,11 @@ Widget _ironVibeCalendarDayCell(
           Text(
             '$day',
             style: TextStyle(
-              color: isSelected ? pal.calendarDayText : pal.calendarDayTextMuted,
+              color: numberColor,
               fontSize: 16,
-              fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+              fontWeight: (isSelected || isWeekend)
+                  ? FontWeight.w700
+                  : FontWeight.w500,
             ),
           ),
           if (hasMark) ...[
@@ -614,6 +730,107 @@ Widget _ironVibeCalendarDayCell(
           ],
         ],
       ),
+    ),
+  );
+}
+
+Widget ironVibeCalendarWeekdayHeader(BuildContext context) {
+  final pal = IronVibePalette.of(context);
+  final labels = ironVibeCalendarWeekdayLabels(Localizations.localeOf(context));
+  final weekend = ironVibeCalendarWeekendColor(pal);
+  return Padding(
+    padding: EdgeInsets.fromLTRB(
+      kIronVibeCalendarGridPadding.left,
+      10,
+      kIronVibeCalendarGridPadding.right,
+      2,
+    ),
+    child: Row(
+      children: [
+        for (var i = 0; i < labels.length; i++)
+          Expanded(
+            child: Text(
+              labels[i],
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              softWrap: false,
+              overflow: TextOverflow.fade,
+              style: TextStyle(
+                color: i + 1 >= DateTime.saturday ? weekend : pal.textPrimary,
+                fontSize: 14,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.2,
+                height: 1,
+              ),
+            ),
+          ),
+      ],
+    ),
+  );
+}
+
+Widget ironVibeCalendarMonthButton({
+  required BuildContext context,
+  required String label,
+  required VoidCallback onPressed,
+}) {
+  final pal = IronVibePalette.of(context);
+  return Align(
+    alignment: Alignment.center,
+    child: TextButton(
+      onPressed: onPressed,
+      style: TextButton.styleFrom(
+        foregroundColor: pal.textPrimary,
+        padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
+        minimumSize: Size.zero,
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 0.2,
+          color: pal.textPrimary,
+        ),
+      ),
+    ),
+  );
+}
+
+Widget ironVibeCalendarCard({
+  required BuildContext context,
+  required DateTime month,
+  required ValueChanged<DateTime> onMonthChanged,
+  required Widget Function(BuildContext context, DateTime month) monthBuilder,
+}) {
+  final pal = IronVibePalette.of(context);
+  return Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 16),
+    child: LayoutBuilder(
+      builder: (context, constraints) {
+        final width = math.min(constraints.maxWidth, kIronVibeCalendarGridWidth);
+        return Align(
+          alignment: Alignment.topCenter,
+          child: Container(
+            width: width,
+            clipBehavior: Clip.antiAlias,
+            decoration: ironVibeElevatedCardDecoration(pal),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ironVibeCalendarWeekdayHeader(context),
+                _IronVibeMonthPageView(
+                  month: month,
+                  gridWidth: width,
+                  onMonthChanged: onMonthChanged,
+                  monthBuilder: monthBuilder,
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     ),
   );
 }

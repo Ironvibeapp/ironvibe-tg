@@ -996,7 +996,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get instructionPreviousHintsDesc =>
-      'Carico e ripetizioni dell\'ultima volta sono in grigio — un riferimento da battere, non una serie già registrata. In cronologia finisce solo ciò che digiti tu.';
+      'Carico, ripetizioni e RIR dell\'ultima volta sono in grigio — un riferimento da battere, non una serie già registrata. In cronologia finisce solo ciò che digiti tu.';
 
   @override
   String get instructionExerciseNoteTitle => 'Nota sull\'esercizio';
@@ -1445,14 +1445,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get instructionTrainerPlanDesc =>
-      'Per una data futura puoi disporre esercizi e nota in anticipo e salvare senza chiudere l\'allenamento. Carico e ripetizioni dell\'ultima volta arrivano come suggerimenti grigi. In cronologia vanno solo le sessioni concluse.';
+      'Per una data futura puoi disporre esercizi e nota in anticipo e salvare senza chiudere l\'allenamento. Carico, ripetizioni e RIR dell\'ultima volta arrivano come suggerimenti grigi. In cronologia vanno solo le sessioni concluse.';
 
   @override
   String get instructionTrainerRepeatTitle => 'Ripeti l\'ultimo';
 
   @override
   String get instructionTrainerRepeatDesc =>
-      'Dal profilo cliente o con l\'interruttore quando aggiungi una sessione nel calendario. Se c\'è un solo allenamento passato, viene ripetuto quello. Se ce ne sono di più, scegli tra gli ultimi cinque: ordinati per nota, e puoi cercare quella nota. Si copia la composizione degli esercizi; carico e ripetizioni arrivano come suggerimenti grigi, non come serie già fatte.';
+      'Dal profilo cliente o con l\'interruttore quando aggiungi una sessione nel calendario. Se c\'è un solo allenamento passato, viene ripetuto quello. Se ce ne sono di più, scegli tra gli ultimi cinque: ordinati per nota, e puoi cercare quella nota. Si copia la composizione degli esercizi; carico, ripetizioni e RIR arrivano come suggerimenti grigi, non come serie già fatte.';
 
   @override
   String get instructionPrintSessionTitle => 'Stampa la sessione';

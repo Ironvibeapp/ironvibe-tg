@@ -996,7 +996,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get instructionPreviousHintsDesc =>
-      'Peso y repeticiones de la vez anterior salen en gris — una marca a superar, no una serie ya apuntada. Al historial solo entra lo que escribas tú.';
+      'Peso, repeticiones y RIR de la vez anterior salen en gris — una marca a superar, no una serie ya apuntada. Al historial solo entra lo que escribas tú.';
 
   @override
   String get instructionExerciseNoteTitle => 'Nota del ejercicio';
@@ -1444,14 +1444,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get instructionTrainerPlanDesc =>
-      'Para una fecha futura puedes colocar ejercicios y una nota de antemano y guardar sin terminar el entreno. Peso y repeticiones de la vez anterior llegan como pistas grises. Al historial solo entran las sesiones terminadas.';
+      'Para una fecha futura puedes colocar ejercicios y una nota de antemano y guardar sin terminar el entreno. Peso, repeticiones y RIR de la vez anterior llegan como pistas grises. Al historial solo entran las sesiones terminadas.';
 
   @override
   String get instructionTrainerRepeatTitle => 'Repetir la última';
 
   @override
   String get instructionTrainerRepeatDesc =>
-      'Desde el perfil del cliente o con el interruptor al añadir una sesión en el calendario. Si solo hay un entreno anterior, se repite ese. Si hay más, eliges entre los últimos cinco: ordenados por la nota, y puedes buscar por ella. Se copia la lista de ejercicios; peso y repeticiones llegan como pistas grises, no como series ya hechas.';
+      'Desde el perfil del cliente o con el interruptor al añadir una sesión en el calendario. Si solo hay un entreno anterior, se repite ese. Si hay más, eliges entre los últimos cinco: ordenados por la nota, y puedes buscar por ella. Se copia la lista de ejercicios; peso, repeticiones y RIR llegan como pistas grises, no como series ya hechas.';
 
   @override
   String get instructionPrintSessionTitle => 'Imprimir la sesión';

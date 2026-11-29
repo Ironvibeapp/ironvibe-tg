@@ -447,9 +447,9 @@ String _encodeJsonPayload(Map<String, dynamic> payload) {
   return const JsonEncoder.withIndent('  ').convert(payload);
 }
 
-/// Семейное правило версий: … 1.9.1+91, 1.9.2+92 …
-const String kAppVersion = '1.9.2';
-const int kAppBuildNumber = 92;
+/// Семейное правило версий: … 1.9.2+92, 1.9.3+93 …
+const String kAppVersion = '1.9.3';
+const int kAppBuildNumber = 93;
 
 /// График прогресса: вес (красный) и повторы (как цвет фокуса полей).
 const Color kProgressChartWeightColor = Color(0xFFFF1744);

@@ -952,7 +952,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get instructionPreviousHintsDesc =>
-      '上次的重量和次数显示为灰色 — 那是要超越的参照，不是已经记下的一组。只有你亲手输入的数字会进入历史。';
+      '上次的重量、次数和 RIR 显示为灰色 — 那是要超越的参照，不是已经记下的一组。只有你亲手输入的数字会进入历史。';
 
   @override
   String get instructionExerciseNoteTitle => '动作备注';
@@ -1383,14 +1383,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get instructionTrainerPlanDesc =>
-      '未来日期可以先排好动作和备注并保存，不必结束训练。上次的重量和次数会以灰色提示出现。只有完成的课才进历史。';
+      '未来日期可以先排好动作和备注并保存，不必结束训练。上次的重量、次数和 RIR 会以灰色提示出现。只有完成的课才进历史。';
 
   @override
   String get instructionTrainerRepeatTitle => '重复上次';
 
   @override
   String get instructionTrainerRepeatDesc =>
-      '从客户资料，或在日历里添加课时用开关。如果只有一次以往训练，就重复那一次。如果更多，可从最近五次里选：按备注排序，也可以按备注搜索。复制的是动作名单；重量和次数是灰色提示，不是现成的组。';
+      '从客户资料，或在日历里添加课时用开关。如果只有一次以往训练，就重复那一次。如果更多，可从最近五次里选：按备注排序，也可以按备注搜索。复制的是动作名单；重量、次数和 RIR 是灰色提示，不是现成的组。';
 
   @override
   String get instructionPrintSessionTitle => '打印本次';

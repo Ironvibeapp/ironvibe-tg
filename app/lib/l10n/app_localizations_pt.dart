@@ -994,7 +994,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get instructionPreviousHintsDesc =>
-      'Carga e repetições da última vez aparecem a cinzento — um alvo a bater, não uma série já registada. Para o histórico só entra o que escreveres tu.';
+      'Carga, repetições e RIR da última vez aparecem a cinzento — um alvo a bater, não uma série já registada. Para o histórico só entra o que escreveres tu.';
 
   @override
   String get instructionExerciseNoteTitle => 'Nota do exercício';
@@ -1442,14 +1442,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get instructionTrainerPlanDesc =>
-      'Para uma data futura podes dispor exercícios e uma nota à frente e guardar sem terminar o treino. Carga e repetições da última vez chegam como pistas cinzentas. Para o histórico só entram as sessões concluídas.';
+      'Para uma data futura podes dispor exercícios e uma nota à frente e guardar sem terminar o treino. Carga, repetições e RIR da última vez chegam como pistas cinzentas. Para o histórico só entram as sessões concluídas.';
 
   @override
   String get instructionTrainerRepeatTitle => 'Repetir o último';
 
   @override
   String get instructionTrainerRepeatDesc =>
-      'Do perfil do cliente ou com o interruptor ao acrescentar uma sessão no calendário. Se houver só um treino anterior, é esse que se repete. Se houver mais, escolhe entre os últimos cinco: ordenados pela nota, e podes procurar por ela. Copia-se a composição dos exercícios; carga e repetições vêm como pistas cinzentas, não como séries já feitas.';
+      'Do perfil do cliente ou com o interruptor ao acrescentar uma sessão no calendário. Se houver só um treino anterior, é esse que se repete. Se houver mais, escolhe entre os últimos cinco: ordenados pela nota, e podes procurar por ela. Copia-se a composição dos exercícios; carga, repetições e RIR vêm como pistas cinzentas, não como séries já feitas.';
 
   @override
   String get instructionPrintSessionTitle => 'Imprimir a sessão';

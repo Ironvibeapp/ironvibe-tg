@@ -1957,7 +1957,7 @@ abstract class AppLocalizations {
   /// No description provided for @instructionPreviousHintsDesc.
   ///
   /// In en, this message translates to:
-  /// **'Last time\'s weight and reps show in grey — a target to beat, not a logged set. Only numbers you type yourself go into history.'**
+  /// **'Last time\'s weight, reps, and RIR show in grey — a target to beat, not a logged set. Only numbers you type yourself go into history.'**
   String get instructionPreviousHintsDesc;
 
   /// No description provided for @instructionExerciseNoteTitle.
@@ -2725,7 +2725,7 @@ abstract class AppLocalizations {
   /// No description provided for @instructionTrainerPlanDesc.
   ///
   /// In en, this message translates to:
-  /// **'For a future date you can lay out exercises and a note in advance and save without finishing the workout. Last weights and reps arrive as grey hints. Only finished sessions go into history.'**
+  /// **'For a future date you can lay out exercises and a note in advance and save without finishing the workout. Last weights, reps, and RIR arrive as grey hints. Only finished sessions go into history.'**
   String get instructionTrainerPlanDesc;
 
   /// No description provided for @instructionTrainerRepeatTitle.
@@ -2737,7 +2737,7 @@ abstract class AppLocalizations {
   /// No description provided for @instructionTrainerRepeatDesc.
   ///
   /// In en, this message translates to:
-  /// **'From the client profile, or as a switch when adding a session on the calendar. One past workout is repeated as-is. If there are more, pick from the last five: they are sorted by the note, and you can search that note. The exercise list is copied; weights and reps come as grey hints, not as finished sets.'**
+  /// **'From the client profile, or as a switch when adding a session on the calendar. One past workout is repeated as-is. If there are more, pick from the last five: they are sorted by the note, and you can search that note. The exercise list is copied; weights, reps, and RIR come as grey hints, not as finished sets.'**
   String get instructionTrainerRepeatDesc;
 
   /// No description provided for @instructionPrintSessionTitle.

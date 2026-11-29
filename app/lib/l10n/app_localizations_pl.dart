@@ -993,7 +993,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get instructionPreviousHintsDesc =>
-      'Ciężar i powtórzenia z ostatniego razu są szare — to orientacja do zbicia, nie zapisana seria. Do historii trafia tylko to, co wpiszesz sam.';
+      'Ciężar, powtórzenia i RIR z ostatniego razu są szare — to orientacja do zbicia, nie zapisana seria. Do historii trafia tylko to, co wpiszesz sam.';
 
   @override
   String get instructionExerciseNoteTitle => 'Notatka do ćwiczenia';
@@ -1440,14 +1440,14 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get instructionTrainerPlanDesc =>
-      'Na przyszłą datę ćwiczenia i notatkę można rozstawić z wyprzedzeniem i zapisać, nie kończąc treningu. Ciężar i powtórzenia z ostatniego razu przyjdą szarymi podpowiedziami. Do historii trafiają tylko zakończone sesje.';
+      'Na przyszłą datę ćwiczenia i notatkę można rozstawić z wyprzedzeniem i zapisać, nie kończąc treningu. Ciężar, powtórzenia i RIR z ostatniego razu przyjdą szarymi podpowiedziami. Do historii trafiają tylko zakończone sesje.';
 
   @override
   String get instructionTrainerRepeatTitle => 'Powtórz ostatni';
 
   @override
   String get instructionTrainerRepeatDesc =>
-      'Z profilu klienta albo przełącznikiem przy dodawaniu sesji w kalendarzu. Jeśli jest jeden poprzedni trening, powtarza się właśnie on. Jeśli jest ich więcej, wybierasz z ostatnich pięciu: lista jest posortowana po notatce i można po niej szukać. Kopiuje się skład ćwiczeń; ciężar i powtórzenia przychodzą szarymi podpowiedziami, nie gotowymi seriami.';
+      'Z profilu klienta albo przełącznikiem przy dodawaniu sesji w kalendarzu. Jeśli jest jeden poprzedni trening, powtarza się właśnie on. Jeśli jest ich więcej, wybierasz z ostatnich pięciu: lista jest posortowana po notatce i można po niej szukać. Kopiuje się skład ćwiczeń; ciężar, powtórzenia i RIR przychodzą szarymi podpowiedziami, nie gotowymi seriami.';
 
   @override
   String get instructionPrintSessionTitle => 'Druk sesji';
