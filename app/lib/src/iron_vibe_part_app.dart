@@ -46,6 +46,7 @@ class IronVibeApp extends StatelessWidget {
       valueListenable: ironVibeThemeMode,
       builder: (context, mode, _) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
+          IronVibeTelegram.hideBoot();
           SystemChrome.setSystemUIOverlayStyle(ironVibeSystemOverlayFor(mode));
           IronVibeTelegram.applyChrome(mode);
         });

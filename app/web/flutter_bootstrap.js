@@ -3,16 +3,16 @@
 
 (function () {
   if (typeof window.ironVibeShowBoot === 'function') {
-    window.ironVibeShowBoot('IRONVIBE 75e\nJS ok');
+    window.ironVibeShowBoot('Loading');
   }
 
   var bootFailed = false;
   var engineTimeout = setTimeout(function () {
     if (bootFailed) return;
     if (typeof window.ironVibeShowBoot === 'function') {
-      window.ironVibeShowBoot('IRONVIBE 75e\nStill loading…');
+      window.ironVibeShowBoot('Still loading. The first open downloads the app.');
     }
-  }, 20000);
+  }, 12000);
 
   function ironVibeForceCpuCanvasKit() {
     try {
@@ -48,13 +48,13 @@
     config: kitConfig,
     onEntrypointLoaded: async function (engineInitializer) {
       if (typeof window.ironVibeShowBoot === 'function') {
-        window.ironVibeShowBoot('IRONVIBE 75e\nEngine…');
+        window.ironVibeShowBoot('Starting');
       }
       try {
         const appRunner = await engineInitializer.initializeEngine(kitConfig);
         clearTimeout(engineTimeout);
-        if (typeof window.ironVibeHideBoot === 'function') {
-          window.ironVibeHideBoot();
+        if (typeof window.ironVibeShowBoot === 'function') {
+          window.ironVibeShowBoot('Opening');
         }
         await appRunner.runApp();
       } catch (err) {

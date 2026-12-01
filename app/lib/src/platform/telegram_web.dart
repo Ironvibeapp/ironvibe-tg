@@ -178,6 +178,14 @@ class IronVibeTelegram {
     return s as JSObject;
   }
 
+  static void hideBoot() {
+    try {
+      final fn = globalContext.getProperty('ironVibeHideBoot'.toJS);
+      if (fn == null || fn.isUndefinedOrNull) return;
+      (fn as JSFunction).callAsFunction();
+    } catch (_) {}
+  }
+
   static Future<void> boot() async {
     if (_booted) return;
     _booted = true;

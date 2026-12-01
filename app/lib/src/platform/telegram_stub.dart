@@ -19,6 +19,8 @@ class IronVibeTelegram {
 
   static Future<void> boot() async {}
 
+  static void hideBoot() {}
+
   static void syncBackButton(bool canPop) {}
 
   static bool requestFileDownload({
