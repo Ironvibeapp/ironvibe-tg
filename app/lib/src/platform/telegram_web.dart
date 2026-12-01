@@ -186,6 +186,14 @@ class IronVibeTelegram {
     } catch (_) {}
   }
 
+  static void showBoot(String message) {
+    try {
+      final fn = globalContext.getProperty('ironVibeShowBoot'.toJS);
+      if (fn == null || fn.isUndefinedOrNull) return;
+      (fn as JSFunction).callAsFunction(null, message.toJS);
+    } catch (_) {}
+  }
+
   static Future<void> boot() async {
     if (_booted) return;
     _booted = true;

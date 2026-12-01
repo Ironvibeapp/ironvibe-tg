@@ -21,6 +21,8 @@ class IronVibeTelegram {
 
   static void hideBoot() {}
 
+  static void showBoot(String message) {}
+
   static void syncBackButton(bool canPop) {}
 
   static bool requestFileDownload({

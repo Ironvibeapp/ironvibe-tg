@@ -1,6 +1,15 @@
 part of 'package:fitness_app/main.dart';
 
 void main() async {
+  try {
+    await _ironVibeStart();
+  } catch (err, st) {
+    debugPrint('IronVibe start failed: $err\n$st');
+    IronVibeTelegram.showBoot('Could not open: $err');
+  }
+}
+
+Future<void> _ironVibeStart() async {
   WidgetsFlutterBinding.ensureInitialized();
   await _ironVibeWaitForNonZeroView();
   await IronVibeTelegram.boot();
