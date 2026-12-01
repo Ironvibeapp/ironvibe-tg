@@ -107,7 +107,7 @@
   "removeExerciseFromWorkout": "移除动作",
   "removeExerciseFromWorkoutConfirm": "从本次训练中移除这个动作？此操作无法撤销。",
   "deleteClientTitle": "删除客户",
-  "deleteClientMsg": "确定要删除该客户？其所有未来训练将被移除。",
+  "deleteClientMsg": "确定要删除该客户？其所有未来训练将被移除。这台手机上附件的文件也会删除。",
   "noClientsTitle": "暂无客户",
   "noClientsMsg": "请先在「客户」菜单中添加客户。",
   "newClient": "新客户",
@@ -421,7 +421,7 @@
   "instructionStatsDesc": "训练或教练屏幕顶栏的图表图标：本月、本年和全部时间有多少次。教练模式还会按客户拆开。",
   "instructionSectionBackup": "备份",
   "instructionNavImportExportTitle": "导出与导入",
-  "instructionNavImportExportDesc": "导出把历史、动作列表、收藏、肌群标签、客户和日程打进一个 JSON 文件。导入会并进现有数据并跳过重复 — 不会覆盖。教练备份和个人备份是分开的。",
+  "instructionNavImportExportDesc": "导出把历史、动作列表、收藏、肌群标签、客户和日程打进一个 JSON 文件。导入会并进现有数据并跳过重复 — 不会覆盖。教练备份和个人备份是分开的。附件只在完整备份里。",
   "instructionBackupNudgeTitle": "备份提醒",
   "instructionBackupNudgeDesc": "数据只活在这台设备上：没有账号，也没有云。每四周应用会请你存一份副本 — 手机丢了，历史只能从那个文件回来。",
   "instructionTrainerIntro": "「训练他人」是带人的独立空间：客户、日程、每人一份历史。自己的训练和教练数据互不交叉。",
@@ -455,7 +455,7 @@
   "deloadNudgeLater": "暂不",
   "deloadNudgeOk": "知道了",
   "backupNudgeTitle": "保存备份？",
-  "backupNudgeBody": "数据只存在这台设备上。如果丢失或存储损坏，训练记录就没了。现在分享一份副本，或推迟 28 天。",
+  "backupNudgeBody": "数据只存在这台设备上。如果丢失或存储损坏，训练记录就没了。现在分享一份训练备份，或推迟 28 天。附件不在这个文件里。",
   "backupNudgeShare": "分享",
   "backupNudgeLater": "以后再说",
   "rhythmInsightTitle": "训练节奏",
@@ -483,7 +483,7 @@
   "sheetExportButton": "GOOGLE 表格",
   "sheetImportButton": "导入表格",
   "sheetExportTitle": "Google 表格",
-  "sheetExportBody": "分享菜单会打开一份表格。用 Google 表格或 Excel 打开，在家里改好，下载为 CSV，再导入回来。保留 id 列，手机上已有的训练会更新，而不会再复制一份。JSON 备份仍然是完整副本。",
+  "sheetExportBody": "分享菜单会打开一份表格。用 Google 表格或 Excel 打开，在家里改好，下载为 CSV，再导入回来。保留 id 列，手机上已有的训练会更新，而不会再复制一份。第一列和空行只是路标，导入会跳过。训练备份是日志。附件只随完整备份一起带走。",
   "sheetExportShare": "分享表格",
   "sheetShareText": "IronVibe 表格",
   "sheetImportInvalid": "这个文件不是 IronVibe 表格。",
@@ -492,29 +492,11 @@
   "sheetImportCoachFile": "这是教练表格。请在训练他人的模式下导入。",
   "sheetImportNothing": "没有需要更改的内容。这些行已经一致，或者因为同一天有多次训练且缺少 id 列而被跳过。",
   "sheetImportPreview": "要更新的训练：{updated}。要添加的训练：{added}。要添加的客户：{clientsAdded}。要更新的客户：{clientsUpdated}。跳过的行：{skipped}。文件里没有的训练会留在手机上。文件中的训练会替换它的组数。",
-  "@sheetImportPreview": {
-    "placeholders": {
-      "updated": {
-        "type": "int"
-      },
-      "added": {
-        "type": "int"
-      },
-      "clientsAdded": {
-        "type": "int"
-      },
-      "clientsUpdated": {
-        "type": "int"
-      },
-      "skipped": {
-        "type": "int"
-      }
-    }
-  },
+  "@sheetImportPreview": {"placeholders": {"updated": {"type": "int"}, "added": {"type": "int"}, "clientsAdded": {"type": "int"}, "clientsUpdated": {"type": "int"}, "skipped": {"type": "int"}}},
   "sheetImportConfirm": "导入",
   "sheetImportSuccess": "表格已导入",
   "instructionSheetTitle": "Google 表格",
-  "instructionSheetDesc": "在统计里可以分享一份表格，用 Google 表格或 Excel 打开。在家里改组数，下载 CSV，再导入回来。保留 id 列，并把每个动作的行按顺序放在一起。文件里的训练会替换它的组数。文件里没有的训练会留下。客户的姓名、目标和备注取自这个人第一行已填写的内容。动作备注和训练备注会随文件回来。没有这些列的文件不会清掉手机上已有的备注。JSON 仍然是完整备份。",
+  "instructionSheetDesc": "在统计里可以分享一份表格，用 Google 表格或 Excel 打开。在家里改组数，下载 CSV，再导入回来。保留 id 列，并把每个动作的行按顺序放在一起。文件里的训练会替换它的组数。文件里没有的训练会留下。客户的姓名、目标和备注取自这个人第一行已填写的内容。动作备注和训练备注会随文件回来。没有这些列的文件不会清掉手机上已有的备注。第一列和空行只是路标，导入会跳过。训练备份是日志。附件只随完整备份一起带走。",
   "remindBeforePrefix": "提前",
   "remindBeforeSuffix": "分钟提醒",
   "remindPermissionDenied": "通知已关闭，所以这条提醒不会送达。可以在手机设置里允许通知。",
@@ -531,6 +513,21 @@
   "reminderChannelAlarmDesc": "你打开后，会在训练前不久响一次。",
   "instructionReminderTitle": "提醒",
   "instructionReminderDesc": "有训练的前一天晚上 21:00，应用会说明明天有几次训练、第一次几点开始。自己以后的训练和客户的课都算。训练前的闹钟默认关闭，要在选择时间时自己打开，可设为提前 10 分钟到 2 小时。如果通知是关的，应用会提议打开手机设置。两条提醒都只排在手机上，不会发到别处。",
+  "exportFull": "完整备份",
+  "exportFullTitle": "完整备份",
+  "exportFullBody": "这个压缩包是训练日志加上附件（{size}）。分享它，把副本留在手机之外。每四周的提醒仍然发送不含附件的较小备份。",
+  "exportFullShareText": "IronVibe 完整备份",
+  "backupPairHint": "训练备份是日志。完整备份会带上附件。",
+  "clientDocumentsTitle": "文档",
+  "clientDocumentsEmpty": "还没有文件。可以附上 PDF 或照片：体成分、化验，或这个客户的其他资料。",
+  "clientDocumentsAttach": "添加文件",
+  "clientDocumentsMissingTitle": "这台手机上没有该文件",
+  "clientDocumentsMissingBody": "文件名留在训练备份里。文件本身只在完整备份中。",
+  "clientDocumentsTooLarge": "这个文件超过 32 MB。",
+  "clientDocumentsUnsupported": "请添加 PDF 或图片。",
+  "clientDocumentsOpenFailed": "这台手机上没有能打开该文件的应用。",
+  "clientDocumentsDeleteTitle": "删除这个文件？",
+  "clientDocumentsDeleteBody": "它会从这台手机上删除。",
   "syncStatusOnDevice": "已保存在本机",
   "syncStatusSynced": "已同步",
   "syncStatusSyncing": "正在同步…",

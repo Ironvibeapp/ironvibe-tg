@@ -341,7 +341,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteClientMsg =>
-      'هل تريد حذف هذا العميل؟ ستُزال كل تدريباته القادمة.';
+      'هل تريد حذف هذا العميل؟ ستُزال كل تدريباته القادمة. وتُحذف أيضًا المستندات المرفقة على هذا الهاتف.';
 
   @override
   String get noClientsTitle => 'لا عملاء';
@@ -1384,7 +1384,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get instructionNavImportExportDesc =>
-      'التصدير يجمع السجل وقائمة التمارين والمفضلة ووسوم المجموعات والعملاء والجدول في ملف JSON واحد. الاستيراد يدمج الملف في البيانات الحالية ويتخطى المكررات — لا شيء يُمسح. نسخة المدرب منفصلة عن النسخة الشخصية.';
+      'التصدير يجمع السجل وقائمة التمارين والمفضلة ووسوم المجموعات والعملاء والجدول في ملف JSON واحد. الاستيراد يدمج الملف في البيانات الحالية ويتخطى المكررات — لا شيء يُمسح. نسخة المدرب منفصلة عن النسخة الشخصية. المستندات المرفقة تكون فقط في النسخة الكاملة.';
 
   @override
   String get instructionBackupNudgeTitle => 'تذكير بالنسخة';
@@ -1503,7 +1503,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backupNudgeBody =>
-      'بياناتك تعيش على هذا الجهاز فقط. إذا ضاع أو تعطل التخزين يختفي السجل. شارك نسخة الآن، أو أجّل 28 يومًا.';
+      'بياناتك تعيش على هذا الجهاز فقط. إذا ضاع أو تعطل التخزين يختفي السجل. شارك نسخة التمارين الآن، أو أجّل 28 يومًا. المستندات المرفقة ليست في هذا الملف.';
 
   @override
   String get backupNudgeShare => 'مشاركة';
@@ -1614,7 +1614,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sheetExportBody =>
-      'تفتح قائمة المشاركة جدولاً. افتحه في Google Sheets أو Excel، وعدّله في البيت، ثم نزّل CSV واستورده هنا. أبقِ أعمدة id حتى تتحدّث التمارين الموجودة على الهاتف بدل أن تُنسخ من جديد. تبقى نسخة JSON النسخة الكاملة.';
+      'تفتح قائمة المشاركة جدولاً. افتحه في Google Sheets أو Excel، وعدّله في البيت، ثم نزّل CSV واستورده هنا. أبقِ أعمدة id حتى تتحدّث التمارين الموجودة على الهاتف بدل أن تُنسخ من جديد. العمود الأول والصفوف الفارغة مجرد علامات، والاستيراد يتخطاها. نسخة التمارين هي السجل. المستندات المرفقة تخرج فقط مع النسخة الكاملة.';
 
   @override
   String get sheetExportShare => 'مشاركة الجدول';
@@ -1662,7 +1662,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get instructionSheetDesc =>
-      'من الإحصاءات يمكن مشاركة جدول لفتحه في Google Sheets أو Excel. عدّل المجموعات في البيت، نزّل CSV، ثم استوردها. أبقِ أعمدة id واجعل صفوف كل تمرين معًا بالترتيب. التمرين الوارد في الملف يستبدل مجموعاته، والتمارين الغائبة عن الملف تبقى. اسم العميل وهدفه وملاحظاته تُؤخذ من أول صف ممتلئ. ملاحظة التمرين وملاحظة الحصة تعودان مع الملف. الملف الذي بلا هذه الأعمدة لا يمسح الملاحظات الموجودة على الهاتف. يبقى JSON النسخة الكاملة.';
+      'من الإحصاءات يمكن مشاركة جدول لفتحه في Google Sheets أو Excel. عدّل المجموعات في البيت، نزّل CSV، ثم استوردها. أبقِ أعمدة id واجعل صفوف كل تمرين معًا بالترتيب. التمرين الوارد في الملف يستبدل مجموعاته، والتمارين الغائبة عن الملف تبقى. اسم العميل وهدفه وملاحظاته تُؤخذ من أول صف ممتلئ. ملاحظة التمرين وملاحظة الحصة تعودان مع الملف. الملف الذي بلا هذه الأعمدة لا يمسح الملاحظات الموجودة على الهاتف. العمود الأول والصفوف الفارغة مجرد علامات، والاستيراد يتخطاها. نسخة التمارين هي السجل. المستندات المرفقة تخرج فقط مع النسخة الكاملة.';
 
   @override
   String get remindBeforePrefix => 'أضف تنبيهًا قبل';
@@ -1728,6 +1728,57 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get instructionReminderDesc =>
       'مساء اليوم السابق ليوم فيه تمارين، عند 21:00، يخبرك التطبيق كم تمرينًا غدًا ومتى يبدأ الأول. تُحتسب تمارينك القادمة وحصص العملاء معًا. منبّه منفصل يبقى مطفأً إلى أن تشغّله أنت عند اختيار الوقت — من 10 دقائق إلى ساعتين. إذا كانت الإشعارات مطفأة، يعرض التطبيق فتح إعدادات الهاتف. الاثنان يُجدولان على الهاتف ولا يُرسلان إلى أي مكان.';
+
+  @override
+  String get exportFull => 'نسخة كاملة';
+
+  @override
+  String get exportFullTitle => 'نسخة كاملة';
+
+  @override
+  String exportFullBody(String size) {
+    return 'هذا الأرشيف هو سجل التمارين مع المستندات المرفقة ($size). شاركه لتبقى نسخة خارج الهاتف. التذكير كل أربعة أسابيع ما زال يرسل النسخة الأصغر بدون المستندات.';
+  }
+
+  @override
+  String get exportFullShareText => 'نسخة IronVibe الكاملة';
+
+  @override
+  String get backupPairHint =>
+      'نسخة التمارين هي السجل. النسخة الكاملة تضيف المستندات المرفقة.';
+
+  @override
+  String get clientDocumentsTitle => 'مستندات';
+
+  @override
+  String get clientDocumentsEmpty =>
+      'لا ملفات بعد. أرفق PDF أو صورة: تكوين الجسم أو تحاليل أو أي شيء آخر لهذا العميل.';
+
+  @override
+  String get clientDocumentsAttach => 'إرفاق ملف';
+
+  @override
+  String get clientDocumentsMissingTitle => 'الملف غير موجود على هذا الهاتف';
+
+  @override
+  String get clientDocumentsMissingBody =>
+      'الاسم يبقى في نسخة التمارين. المستند نفسه موجود فقط في النسخة الكاملة.';
+
+  @override
+  String get clientDocumentsTooLarge => 'هذا الملف أكبر من 32 ميغابايت.';
+
+  @override
+  String get clientDocumentsUnsupported => 'أرفق ملف PDF أو صورة.';
+
+  @override
+  String get clientDocumentsOpenFailed =>
+      'لا يوجد على هذا الهاتف تطبيق يفتح هذا الملف.';
+
+  @override
+  String get clientDocumentsDeleteTitle => 'إزالة هذا الملف؟';
+
+  @override
+  String get clientDocumentsDeleteBody => 'سيُحذف من هذا الهاتف.';
 
   @override
   String get syncStatusOnDevice => 'محفوظ على هذا الهاتف';

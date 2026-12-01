@@ -362,6 +362,42 @@ Date,Exercise,Set,Weight,Reps
     expect(log.remindMinutesBefore, 30);
   });
 
+  test('signposts group the sheet and import ignores them', () {
+    _seedCoachLog();
+    final csv = ironVibeBuildSheetCsv(coach: true, languageCode: 'ru');
+    expect(csv.contains('"Раздел"'), isTrue);
+    expect(csv.contains('Анна Иванова  ·  сила'), isTrue);
+    expect(csv.contains('2020-06-02  18:30  ·  say ""hi""'), isTrue);
+    expect(csv.contains('Борис Петров  ·  масса'), isTrue);
+    expect(
+      ironVibeSheetHeaderFields[ironVibeNormalizeSheetHeader('Раздел')],
+      isNull,
+    );
+    final lines = csv.split(RegExp(r'\r?\n')).where((line) => line.isNotEmpty);
+    expect(
+      lines.where((line) => RegExp(r'^(""(,"")*)\s*$').hasMatch(line)).length,
+      greaterThan(2),
+    );
+    final plan = ironVibePlanSheetImport(csv, coach: true);
+    expect(plan.rejection, isNull);
+    expect(plan.hasChanges, isFalse);
+    expect(plan.skippedRows, 0);
+    expect(clients, hasLength(3));
+
+    workoutHistory.add(
+      WorkoutLog(DateTime(2020, 5, 1, 7, 30), [
+        ExerciseLog('ЖИМ', [SetLog('20', '8', '2'), SetLog('22', '6', '1')]),
+        ExerciseLog('ТЯГА', [SetLog('30', '8', '2')]),
+      ], id: 'w-sign'),
+    );
+    final personal = ironVibeBuildSheetCsv(coach: false, languageCode: 'en');
+    expect(personal.startsWith('\uFEFF"Section"'), isTrue);
+    expect(personal.contains('2020-05-01  07:30'), isTrue);
+    final back = ironVibePlanSheetImport(personal, coach: false);
+    expect(back.hasChanges, isFalse);
+    expect(back.skippedRows, 0);
+  });
+
   test('formula-looking names survive a round trip', () {
     workoutHistory.add(
       WorkoutLog(DateTime(2020, 4, 4, 8), [

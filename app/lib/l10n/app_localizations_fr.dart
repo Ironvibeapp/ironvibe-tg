@@ -349,7 +349,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deleteClientMsg =>
-      'Supprimer ce client ? Tous ses entraînements à venir seront supprimés.';
+      'Supprimer ce client ? Tous ses entraînements à venir seront supprimés. Les documents joints sur ce téléphone le sont aussi.';
 
   @override
   String get noClientsTitle => 'AUCUN CLIENT';
@@ -1399,7 +1399,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get instructionNavImportExportDesc =>
-      'L\'export rassemble dans un fichier JSON l\'historique, la liste d\'exercices, les favoris, les étiquettes de groupes, les clients et le planning. L\'import fusionne le fichier aux données actuelles et saute les doublons — rien n\'est écrasé. La copie coach est séparée de la copie personnelle.';
+      'L\'export rassemble dans un fichier JSON l\'historique, la liste d\'exercices, les favoris, les étiquettes de groupes, les clients et le planning. L\'import fusionne le fichier aux données actuelles et saute les doublons — rien n\'est écrasé. La copie coach est séparée de la copie personnelle. Les documents joints ne sont que dans la sauvegarde complète.';
 
   @override
   String get instructionBackupNudgeTitle => 'Rappel de copie';
@@ -1519,7 +1519,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get backupNudgeBody =>
-      'Vos données restent uniquement sur cet appareil. En cas de perte ou de panne, l\'historique disparaît. Partagez une copie maintenant, ou reportez de 28 jours.';
+      'Vos données restent uniquement sur cet appareil. En cas de perte ou de panne, l\'historique disparaît. Partagez une sauvegarde des séances maintenant, ou reportez de 28 jours. Les documents joints ne sont pas dans ce fichier.';
 
   @override
   String get backupNudgeShare => 'Partager';
@@ -1627,7 +1627,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sheetExportBody =>
-      'Un tableau s\'ouvre dans le menu de partage. Ouvre-le dans Google Sheets ou Excel, modifie-le à la maison, télécharge le CSV et importe-le ici. Garde les colonnes id pour que les séances déjà sur le téléphone soient mises à jour et non recopiées. La sauvegarde JSON reste la copie complète.';
+      'Un tableau s\'ouvre dans le menu de partage. Ouvre-le dans Google Sheets ou Excel, modifie-le à la maison, télécharge le CSV et importe-le ici. Garde les colonnes id pour que les séances déjà sur le téléphone soient mises à jour et non recopiées. La première colonne et les lignes vides ne sont que des repères. L\'import les ignore. La sauvegarde des séances est le journal. Les documents joints partent seulement avec la sauvegarde complète.';
 
   @override
   String get sheetExportShare => 'Partager le tableau';
@@ -1675,7 +1675,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get instructionSheetDesc =>
-      'Dans Statistiques, tu peux partager un tableau pour Google Sheets ou Excel. Modifie les séries à la maison, télécharge le CSV et réimporte-le. Garde les colonnes id et laisse ensemble, dans l\'ordre, les lignes de chaque exercice. Une séance du fichier remplace ses séries. Celles qui manquent dans le fichier restent. Le nom, l\'objectif et les notes d\'un client viennent de sa première ligne remplie. La note d\'exercice et la note de séance reviennent avec le fichier. Un fichier sans ces colonnes n\'efface pas les notes déjà sur le téléphone. JSON reste la sauvegarde complète.';
+      'Dans Statistiques, tu peux partager un tableau pour Google Sheets ou Excel. Modifie les séries à la maison, télécharge le CSV et réimporte-le. Garde les colonnes id et laisse ensemble, dans l\'ordre, les lignes de chaque exercice. Une séance du fichier remplace ses séries. Celles qui manquent dans le fichier restent. Le nom, l\'objectif et les notes d\'un client viennent de sa première ligne remplie. La note d\'exercice et la note de séance reviennent avec le fichier. Un fichier sans ces colonnes n\'efface pas les notes déjà sur le téléphone. La première colonne et les lignes vides ne sont que des repères. L\'import les ignore. La sauvegarde des séances est le journal. Les documents joints partent seulement avec la sauvegarde complète.';
 
   @override
   String get remindBeforePrefix => 'Prévenir';
@@ -1738,6 +1738,58 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get instructionReminderDesc =>
       'La veille d\'un jour avec des séances, à 21:00, l\'app indique combien il y en a demain et à quelle heure commence la première. Vos séances futures et celles des clients comptent toutes les deux. Une alarme reste éteinte tant que vous ne l\'activez pas en choisissant l\'heure — de 10 minutes à 2 heures avant. Si les notifications sont coupées, l\'app propose d\'ouvrir les réglages du téléphone. Les deux sont programmées sur le téléphone et ne partent nulle part.';
+
+  @override
+  String get exportFull => 'SAUVEGARDE COMPLÈTE';
+
+  @override
+  String get exportFullTitle => 'Sauvegarde complète';
+
+  @override
+  String exportFullBody(String size) {
+    return 'Cette archive est le journal d\'entraînement plus les documents joints ($size). Partage-la pour garder une copie hors du téléphone. Le rappel toutes les quatre semaines envoie toujours la sauvegarde plus petite, sans documents.';
+  }
+
+  @override
+  String get exportFullShareText => 'Sauvegarde complète IronVibe';
+
+  @override
+  String get backupPairHint =>
+      'La sauvegarde des séances est le journal. La sauvegarde complète ajoute les documents joints.';
+
+  @override
+  String get clientDocumentsTitle => 'DOCUMENTS';
+
+  @override
+  String get clientDocumentsEmpty =>
+      'Pas encore de fichiers. Joins un PDF ou une photo : composition corporelle, analyses, ou autre chose pour ce client.';
+
+  @override
+  String get clientDocumentsAttach => 'JOINDRE UN FICHIER';
+
+  @override
+  String get clientDocumentsMissingTitle =>
+      'Le fichier n\'est pas sur ce téléphone';
+
+  @override
+  String get clientDocumentsMissingBody =>
+      'Le nom reste dans la sauvegarde des séances. Le document lui-même n\'est que dans la sauvegarde complète.';
+
+  @override
+  String get clientDocumentsTooLarge => 'Ce fichier dépasse 32 Mo.';
+
+  @override
+  String get clientDocumentsUnsupported => 'Joins un PDF ou une image.';
+
+  @override
+  String get clientDocumentsOpenFailed =>
+      'Aucune application de ce téléphone ne peut ouvrir ce fichier.';
+
+  @override
+  String get clientDocumentsDeleteTitle => 'Retirer ce fichier ?';
+
+  @override
+  String get clientDocumentsDeleteBody => 'Il sera supprimé de ce téléphone.';
 
   @override
   String get syncStatusOnDevice => 'Enregistré sur ce téléphone';

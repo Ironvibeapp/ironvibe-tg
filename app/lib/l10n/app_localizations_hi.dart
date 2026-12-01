@@ -346,7 +346,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get deleteClientMsg =>
-      'क्या इस क्लाइंट को हटाना है? उसके आने वाले सभी वर्कआउट हट जाएँगे।';
+      'क्या इस क्लाइंट को हटाना है? उसके आने वाले सभी वर्कआउट हट जाएँगे। इस फ़ोन पर अटैच किए दस्तावेज़ भी मिट जाएँगे।';
 
   @override
   String get noClientsTitle => 'कोई क्लाइंट नहीं';
@@ -1391,7 +1391,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get instructionNavImportExportDesc =>
-      'एक्सपोर्ट इतिहास, एक्सरसाइज़ सूची, पसंदीदा, ग्रुप टैग, क्लाइंट और शेड्यूल को एक JSON फ़ाइल में समेटता है। इंपोर्ट फ़ाइल को मौजूदा डेटा में मिलाता है और डुप्लिकेट छोड़ता है — कुछ मिटता नहीं। ट्रेनर बैकअप व्यक्तिगत से अलग है।';
+      'एक्सपोर्ट इतिहास, एक्सरसाइज़ सूची, पसंदीदा, ग्रुप टैग, क्लाइंट और शेड्यूल को एक JSON फ़ाइल में समेटता है। इंपोर्ट फ़ाइल को मौजूदा डेटा में मिलाता है और डुप्लिकेट छोड़ता है — कुछ मिटता नहीं। ट्रेनर बैकअप व्यक्तिगत से अलग है। अटैच किए दस्तावेज़ सिर्फ़ पूरे बैकअप में होते हैं।';
 
   @override
   String get instructionBackupNudgeTitle => 'बैकअप की याद';
@@ -1510,7 +1510,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get backupNudgeBody =>
-      'आपका डेटा सिर्फ़ इस डिवाइस पर है। खो जाए या स्टोरेज फ़ेल हो, तो इतिहास चला जाता है। अभी कॉपी शेयर करें, या 28 दिन टालें।';
+      'आपका डेटा सिर्फ़ इस डिवाइस पर है। खो जाए या स्टोरेज फ़ेल हो, तो इतिहास चला जाता है। अभी वर्कआउट बैकअप शेयर करें, या 28 दिन टालें। अटैच किए दस्तावेज़ इस फ़ाइल में नहीं होते।';
 
   @override
   String get backupNudgeShare => 'शेयर';
@@ -1618,7 +1618,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get sheetExportBody =>
-      'शेयर मेनू में एक शीट खुलेगी। इसे Google Sheets या Excel में खोलें, घर पर बदलें, CSV डाउनलोड करें और यहाँ आयात करें। id कॉलम रखें, ताकि फ़ोन पर मौजूद वर्कआउट दोबारा कॉपी न हों, बल्कि अपडेट हों। JSON बैकअप अब भी पूरी कॉपी है।';
+      'शेयर मेनू में एक शीट खुलेगी। इसे Google Sheets या Excel में खोलें, घर पर बदलें, CSV डाउनलोड करें और यहाँ आयात करें। id कॉलम रखें, ताकि फ़ोन पर मौजूद वर्कआउट दोबारा कॉपी न हों, बल्कि अपडेट हों। पहला कॉलम और खाली पंक्तियाँ सिर्फ़ निशान हैं। आयात उन्हें छोड़ देता है। वर्कआउट बैकअप जर्नल है। अटैच किए दस्तावेज़ सिर्फ़ पूरे बैकअप में जाते हैं।';
 
   @override
   String get sheetExportShare => 'शीट शेयर करें';
@@ -1667,7 +1667,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get instructionSheetDesc =>
-      'आँकड़ों से एक शीट शेयर करके Google Sheets या Excel में खोली जा सकती है। सेट घर पर बदलें, CSV डाउनलोड करें और वापस आयात करें। id कॉलम रखें और हर एक्सरसाइज़ की पंक्तियाँ क्रम में साथ रखें। फ़ाइल का वर्कआउट अपने सेट बदल देता है। फ़ाइल में न होने वाले वर्कआउट रह जाते हैं। क्लाइंट का नाम, लक्ष्य और नोट उसकी पहली भरी पंक्ति से आते हैं। एक्सरसाइज़ नोट और सेशन नोट फ़ाइल के साथ वापस आते हैं। जिस फ़ाइल में ये कॉलम नहीं, वह फ़ोन पर मौजूद नोट नहीं मिटाती। JSON अब भी पूरा बैकअप है।';
+      'आँकड़ों से एक शीट शेयर करके Google Sheets या Excel में खोली जा सकती है। सेट घर पर बदलें, CSV डाउनलोड करें और वापस आयात करें। id कॉलम रखें और हर एक्सरसाइज़ की पंक्तियाँ क्रम में साथ रखें। फ़ाइल का वर्कआउट अपने सेट बदल देता है। फ़ाइल में न होने वाले वर्कआउट रह जाते हैं। क्लाइंट का नाम, लक्ष्य और नोट उसकी पहली भरी पंक्ति से आते हैं। एक्सरसाइज़ नोट और सेशन नोट फ़ाइल के साथ वापस आते हैं। जिस फ़ाइल में ये कॉलम नहीं, वह फ़ोन पर मौजूद नोट नहीं मिटाती। पहला कॉलम और खाली पंक्तियाँ सिर्फ़ निशान हैं। आयात उन्हें छोड़ देता है। वर्कआउट बैकअप जर्नल है। अटैच किए दस्तावेज़ सिर्फ़ पूरे बैकअप में जाते हैं।';
 
   @override
   String get remindBeforePrefix => 'सूचना';
@@ -1729,6 +1729,57 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get instructionReminderDesc =>
       'जिस दिन वर्कआउट हों, उससे पिछली शाम 21:00 पर ऐप बताता है कि कल कितने सेशन हैं और पहला कब शुरू होगा। आपके आगे के वर्कआउट और क्लाइंट के सेशन दोनों गिने जाते हैं। अलग अलार्म तब तक बंद रहता है, जब तक आप समय चुनते हुए उसे खुद न चालू करें — 10 मिनट से 2 घंटे पहले तक। अगर नोटिफ़िकेशन बंद हैं, तो ऐप फ़ोन की सेटिंग खोलने का विकल्प देता है। दोनों रिमाइंडर फ़ोन पर लगते हैं और कहीं भेजे नहीं जाते।';
+
+  @override
+  String get exportFull => 'पूरा बैकअप';
+
+  @override
+  String get exportFullTitle => 'पूरा बैकअप';
+
+  @override
+  String exportFullBody(String size) {
+    return 'यह संग्रह वर्कआउट जर्नल और अटैच किए दस्तावेज़ है ($size)। इसे शेयर करें, ताकि कॉपी सिर्फ़ फ़ोन में न रहे। हर चार हफ़्ते का रिमाइंडर अब भी छोटा वर्कआउट बैकअप भेजता है, दस्तावेज़ों के बिना।';
+  }
+
+  @override
+  String get exportFullShareText => 'IronVibe पूरा बैकअप';
+
+  @override
+  String get backupPairHint =>
+      'वर्कआउट बैकअप जर्नल है। पूरा बैकअप दस्तावेज़ जोड़ता है।';
+
+  @override
+  String get clientDocumentsTitle => 'दस्तावेज़';
+
+  @override
+  String get clientDocumentsEmpty =>
+      'अभी कोई फ़ाइल नहीं। PDF या फ़ोटो जोड़ें: बॉडी कंपोज़िशन, रिपोर्ट, या इस क्लाइंट की कोई और चीज़।';
+
+  @override
+  String get clientDocumentsAttach => 'फ़ाइल जोड़ें';
+
+  @override
+  String get clientDocumentsMissingTitle => 'यह फ़ाइल इस फ़ोन पर नहीं है';
+
+  @override
+  String get clientDocumentsMissingBody =>
+      'नाम वर्कआउट बैकअप में रहता है। दस्तावेज़ खुद सिर्फ़ पूरे बैकअप में है।';
+
+  @override
+  String get clientDocumentsTooLarge => 'यह फ़ाइल 32 MB से बड़ी है।';
+
+  @override
+  String get clientDocumentsUnsupported => 'PDF या इमेज जोड़ें।';
+
+  @override
+  String get clientDocumentsOpenFailed =>
+      'इस फ़ोन पर कोई ऐप यह फ़ाइल नहीं खोल पा रहा।';
+
+  @override
+  String get clientDocumentsDeleteTitle => 'यह फ़ाइल हटाएँ?';
+
+  @override
+  String get clientDocumentsDeleteBody => 'यह इस फ़ोन से मिट जाएगी।';
 
   @override
   String get syncStatusOnDevice => 'इस फ़ोन पर सेव है';

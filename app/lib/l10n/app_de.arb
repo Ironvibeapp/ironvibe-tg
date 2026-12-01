@@ -107,7 +107,7 @@
   "removeExerciseFromWorkout": "Übung entfernen",
   "removeExerciseFromWorkoutConfirm": "Diese Übung aus dem Training entfernen? Das kann nicht rückgängig gemacht werden.",
   "deleteClientTitle": "KUNDE LÖSCHEN",
-  "deleteClientMsg": "Diesen Kunden wirklich löschen? Alle seine zukünftigen Trainings werden entfernt.",
+  "deleteClientMsg": "Diesen Kunden wirklich löschen? Alle seine zukünftigen Trainings werden entfernt. Angehängte Dokumente auf diesem Telefon werden ebenfalls gelöscht.",
   "noClientsTitle": "KEINE KUNDEN",
   "noClientsMsg": "Zuerst Kunden im Menü „Kunden“ hinzufügen.",
   "newClient": "NEUER KUNDE",
@@ -421,7 +421,7 @@
   "instructionStatsDesc": "Das Diagramm-Symbol in der Kopfzeile von Training oder Trainer: wie viele Einheiten im Monat, im Jahr und insgesamt. Im Trainer-Modus zusätzlich die Aufteilung nach Kunden.",
   "instructionSectionBackup": "Sicherung",
   "instructionNavImportExportTitle": "Export und Import",
-  "instructionNavImportExportDesc": "Der Export packt Verlauf, Übungsliste, Favoriten, Gruppenmarkierungen, Kunden und den Plan in eine JSON-Datei. Der Import mischt die Datei unter die aktuellen Daten und überspringt Duplikate — nichts wird überschrieben. Die Trainer-Sicherung ist von der persönlichen getrennt.",
+  "instructionNavImportExportDesc": "Der Export packt Verlauf, Übungsliste, Favoriten, Gruppenmarkierungen, Kunden und den Plan in eine JSON-Datei. Der Import mischt die Datei unter die aktuellen Daten und überspringt Duplikate — nichts wird überschrieben. Die Trainer-Sicherung ist von der persönlichen getrennt. Angehängte Dokumente stecken nur in der vollständigen Sicherung.",
   "instructionBackupNudgeTitle": "Erinnerung an die Kopie",
   "instructionBackupNudgeDesc": "Daten leben nur auf diesem Gerät: keine Konten, keine Cloud. Alle vier Wochen bietet die App an, eine Kopie zu speichern — geht das Telefon verloren, kommt der Verlauf nur aus dieser Datei zurück.",
   "instructionTrainerIntro": "Ich trainiere andere ist ein eigener Bereich für die Arbeit mit Menschen: Kunden, Plan und ein Verlauf pro Person. Eigenes Training und Trainerdaten kreuzen sich nicht.",
@@ -455,7 +455,7 @@
   "deloadNudgeLater": "Nicht jetzt",
   "deloadNudgeOk": "Verstanden",
   "backupNudgeTitle": "Sicherung speichern?",
-  "backupNudgeBody": "Deine Daten liegen nur auf diesem Gerät. Bei Verlust oder Speicherfehler ist der Verlauf weg. Teile jetzt eine Kopie oder verschiebe die Erinnerung um 28 Tage.",
+  "backupNudgeBody": "Deine Daten liegen nur auf diesem Gerät. Bei Verlust oder Speicherfehler ist der Verlauf weg. Teile jetzt eine Trainingssicherung oder verschiebe die Erinnerung um 28 Tage. Angehängte Dokumente sind in dieser Datei nicht enthalten.",
   "backupNudgeShare": "Teilen",
   "backupNudgeLater": "Später",
   "rhythmInsightTitle": "Trainingsrhythmus",
@@ -483,7 +483,7 @@
   "sheetExportButton": "GOOGLE SHEETS",
   "sheetImportButton": "TABELLE IMPORTIEREN",
   "sheetExportTitle": "Google Sheets",
-  "sheetExportBody": "Im Teilen-Menü öffnet sich eine Tabelle. In Google Sheets oder Excel öffnen, zu Hause bearbeiten, als CSV herunterladen und hier importieren. Die ID-Spalten behalten, damit Trainings auf dem Telefon aktualisiert und nicht noch einmal kopiert werden. Die JSON-Sicherung bleibt die vollständige Kopie.",
+  "sheetExportBody": "Im Teilen-Menü öffnet sich eine Tabelle. In Google Sheets oder Excel öffnen, zu Hause bearbeiten, als CSV herunterladen und hier importieren. Die ID-Spalten behalten, damit Trainings auf dem Telefon aktualisiert und nicht noch einmal kopiert werden. Die erste Spalte und die Leerzeilen sind nur Wegweiser. Der Import überspringt sie. Die Trainingssicherung ist das Protokoll. Angehängte Dokumente gehen nur mit der vollständigen Sicherung.",
   "sheetExportShare": "Tabelle teilen",
   "sheetShareText": "IronVibe-Tabelle",
   "sheetImportInvalid": "Diese Datei ist keine IronVibe-Tabelle.",
@@ -492,29 +492,11 @@
   "sheetImportCoachFile": "Das ist eine Trainer-Tabelle. Importiere sie im Modus für andere.",
   "sheetImportNothing": "Nichts zu ändern. Die Zeilen stimmen schon, oder einige wurden übersprungen, weil an einem Tag mehrere Trainings liegen und die ID-Spalte fehlt.",
   "sheetImportPreview": "Trainings aktualisieren: {updated}. Trainings hinzufügen: {added}. Kunden hinzufügen: {clientsAdded}. Kunden aktualisieren: {clientsUpdated}. Übersprungene Zeilen: {skipped}. Trainings, die nicht in der Datei stehen, bleiben auf dem Telefon. Ein Training aus der Datei ersetzt seine Sätze.",
-  "@sheetImportPreview": {
-    "placeholders": {
-      "updated": {
-        "type": "int"
-      },
-      "added": {
-        "type": "int"
-      },
-      "clientsAdded": {
-        "type": "int"
-      },
-      "clientsUpdated": {
-        "type": "int"
-      },
-      "skipped": {
-        "type": "int"
-      }
-    }
-  },
+  "@sheetImportPreview": {"placeholders": {"updated": {"type": "int"}, "added": {"type": "int"}, "clientsAdded": {"type": "int"}, "clientsUpdated": {"type": "int"}, "skipped": {"type": "int"}}},
   "sheetImportConfirm": "Importieren",
   "sheetImportSuccess": "Tabelle importiert",
   "instructionSheetTitle": "Google Sheets",
-  "instructionSheetDesc": "Unter Statistik lässt sich eine Tabelle für Google Sheets oder Excel teilen. Sätze zu Hause ändern, CSV herunterladen und wieder importieren. Die ID-Spalten behalten und die Zeilen einer Übung der Reihe nach zusammen lassen. Ein Training aus der Datei ersetzt seine Sätze. Trainings, die in der Datei fehlen, bleiben. Name, Ziel und Notizen eines Kunden kommen aus der ersten gefüllten Zeile. Die Übungsnotiz und die Trainingsnotiz kommen mit der Datei zurück. Eine Datei ohne diese Spalten löscht Notizen auf dem Telefon nicht. JSON bleibt die vollständige Sicherung.",
+  "instructionSheetDesc": "Unter Statistik lässt sich eine Tabelle für Google Sheets oder Excel teilen. Sätze zu Hause ändern, CSV herunterladen und wieder importieren. Die ID-Spalten behalten und die Zeilen einer Übung der Reihe nach zusammen lassen. Ein Training aus der Datei ersetzt seine Sätze. Trainings, die in der Datei fehlen, bleiben. Name, Ziel und Notizen eines Kunden kommen aus der ersten gefüllten Zeile. Die Übungsnotiz und die Trainingsnotiz kommen mit der Datei zurück. Eine Datei ohne diese Spalten löscht Notizen auf dem Telefon nicht. Die erste Spalte und die Leerzeilen sind nur Wegweiser. Der Import überspringt sie. Die Trainingssicherung ist das Protokoll. Angehängte Dokumente gehen nur mit der vollständigen Sicherung.",
   "remindBeforePrefix": "Benachrichtigung",
   "remindBeforeSuffix": "Minuten vorher",
   "remindPermissionDenied": "Benachrichtigungen sind aus, deshalb kommt diese Erinnerung nicht an. Du kannst sie in den Telefoneinstellungen erlauben.",
@@ -531,6 +513,21 @@
   "reminderChannelAlarmDesc": "Ein Signal kurz vor einem Training, das du eingeschaltet hast.",
   "instructionReminderTitle": "Erinnerungen",
   "instructionReminderDesc": "Am Abend vor einem Tag mit Trainings, um 21:00, sagt die App, wie viele Einheiten morgen sind und wann die erste beginnt. Eigene künftige Trainings und Kundeneinheiten zählen beide. Ein eigener Wecker bleibt aus, bis du ihn beim Wählen der Uhrzeit einschaltest — von 10 Minuten bis 2 Stunden vorher. Sind Mitteilungen aus, bietet die App an, die Telefoneinstellungen zu öffnen. Beides wird auf dem Telefon geplant und nirgendwohin geschickt.",
+  "exportFull": "VOLLSTÄNDIGE SICHERUNG",
+  "exportFullTitle": "Vollständige Sicherung",
+  "exportFullBody": "Dieses Archiv ist das Trainingsprotokoll plus angehängte Dokumente ({size}). Teile es, damit eine Kopie nicht nur auf dem Telefon liegt. Die Erinnerung alle vier Wochen schickt weiter die kleinere Trainingssicherung.",
+  "exportFullShareText": "Vollständige IronVibe-Sicherung",
+  "backupPairHint": "Die Trainingssicherung ist das Protokoll. Die vollständige Sicherung fügt angehängte Dokumente hinzu.",
+  "clientDocumentsTitle": "DOKUMENTE",
+  "clientDocumentsEmpty": "Noch keine Dateien. Hänge ein PDF oder ein Foto an — Körperanalyse, Laborwerte oder etwas anderes zu diesem Kunden.",
+  "clientDocumentsAttach": "DATEI ANHÄNGEN",
+  "clientDocumentsMissingTitle": "Datei ist nicht auf diesem Telefon",
+  "clientDocumentsMissingBody": "Der Name bleibt in der Trainingssicherung. Die Datei selbst ist nur in der vollständigen Sicherung.",
+  "clientDocumentsTooLarge": "Diese Datei ist größer als 32 MB.",
+  "clientDocumentsUnsupported": "Hänge ein PDF oder ein Bild an.",
+  "clientDocumentsOpenFailed": "Auf diesem Telefon kann keine App diese Datei öffnen.",
+  "clientDocumentsDeleteTitle": "Datei entfernen?",
+  "clientDocumentsDeleteBody": "Sie wird von diesem Telefon gelöscht.",
   "syncStatusOnDevice": "Auf diesem Telefon gespeichert",
   "syncStatusSynced": "Synchronisiert",
   "syncStatusSyncing": "Synchronisierung…",

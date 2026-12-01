@@ -348,7 +348,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deleteClientMsg =>
-      'Diesen Kunden wirklich löschen? Alle seine zukünftigen Trainings werden entfernt.';
+      'Diesen Kunden wirklich löschen? Alle seine zukünftigen Trainings werden entfernt. Angehängte Dokumente auf diesem Telefon werden ebenfalls gelöscht.';
 
   @override
   String get noClientsTitle => 'KEINE KUNDEN';
@@ -1399,7 +1399,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get instructionNavImportExportDesc =>
-      'Der Export packt Verlauf, Übungsliste, Favoriten, Gruppenmarkierungen, Kunden und den Plan in eine JSON-Datei. Der Import mischt die Datei unter die aktuellen Daten und überspringt Duplikate — nichts wird überschrieben. Die Trainer-Sicherung ist von der persönlichen getrennt.';
+      'Der Export packt Verlauf, Übungsliste, Favoriten, Gruppenmarkierungen, Kunden und den Plan in eine JSON-Datei. Der Import mischt die Datei unter die aktuellen Daten und überspringt Duplikate — nichts wird überschrieben. Die Trainer-Sicherung ist von der persönlichen getrennt. Angehängte Dokumente stecken nur in der vollständigen Sicherung.';
 
   @override
   String get instructionBackupNudgeTitle => 'Erinnerung an die Kopie';
@@ -1518,7 +1518,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get backupNudgeBody =>
-      'Deine Daten liegen nur auf diesem Gerät. Bei Verlust oder Speicherfehler ist der Verlauf weg. Teile jetzt eine Kopie oder verschiebe die Erinnerung um 28 Tage.';
+      'Deine Daten liegen nur auf diesem Gerät. Bei Verlust oder Speicherfehler ist der Verlauf weg. Teile jetzt eine Trainingssicherung oder verschiebe die Erinnerung um 28 Tage. Angehängte Dokumente sind in dieser Datei nicht enthalten.';
 
   @override
   String get backupNudgeShare => 'Teilen';
@@ -1626,7 +1626,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sheetExportBody =>
-      'Im Teilen-Menü öffnet sich eine Tabelle. In Google Sheets oder Excel öffnen, zu Hause bearbeiten, als CSV herunterladen und hier importieren. Die ID-Spalten behalten, damit Trainings auf dem Telefon aktualisiert und nicht noch einmal kopiert werden. Die JSON-Sicherung bleibt die vollständige Kopie.';
+      'Im Teilen-Menü öffnet sich eine Tabelle. In Google Sheets oder Excel öffnen, zu Hause bearbeiten, als CSV herunterladen und hier importieren. Die ID-Spalten behalten, damit Trainings auf dem Telefon aktualisiert und nicht noch einmal kopiert werden. Die erste Spalte und die Leerzeilen sind nur Wegweiser. Der Import überspringt sie. Die Trainingssicherung ist das Protokoll. Angehängte Dokumente gehen nur mit der vollständigen Sicherung.';
 
   @override
   String get sheetExportShare => 'Tabelle teilen';
@@ -1675,7 +1675,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get instructionSheetDesc =>
-      'Unter Statistik lässt sich eine Tabelle für Google Sheets oder Excel teilen. Sätze zu Hause ändern, CSV herunterladen und wieder importieren. Die ID-Spalten behalten und die Zeilen einer Übung der Reihe nach zusammen lassen. Ein Training aus der Datei ersetzt seine Sätze. Trainings, die in der Datei fehlen, bleiben. Name, Ziel und Notizen eines Kunden kommen aus der ersten gefüllten Zeile. Die Übungsnotiz und die Trainingsnotiz kommen mit der Datei zurück. Eine Datei ohne diese Spalten löscht Notizen auf dem Telefon nicht. JSON bleibt die vollständige Sicherung.';
+      'Unter Statistik lässt sich eine Tabelle für Google Sheets oder Excel teilen. Sätze zu Hause ändern, CSV herunterladen und wieder importieren. Die ID-Spalten behalten und die Zeilen einer Übung der Reihe nach zusammen lassen. Ein Training aus der Datei ersetzt seine Sätze. Trainings, die in der Datei fehlen, bleiben. Name, Ziel und Notizen eines Kunden kommen aus der ersten gefüllten Zeile. Die Übungsnotiz und die Trainingsnotiz kommen mit der Datei zurück. Eine Datei ohne diese Spalten löscht Notizen auf dem Telefon nicht. Die erste Spalte und die Leerzeilen sind nur Wegweiser. Der Import überspringt sie. Die Trainingssicherung ist das Protokoll. Angehängte Dokumente gehen nur mit der vollständigen Sicherung.';
 
   @override
   String get remindBeforePrefix => 'Benachrichtigung';
@@ -1738,6 +1738,59 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get instructionReminderDesc =>
       'Am Abend vor einem Tag mit Trainings, um 21:00, sagt die App, wie viele Einheiten morgen sind und wann die erste beginnt. Eigene künftige Trainings und Kundeneinheiten zählen beide. Ein eigener Wecker bleibt aus, bis du ihn beim Wählen der Uhrzeit einschaltest — von 10 Minuten bis 2 Stunden vorher. Sind Mitteilungen aus, bietet die App an, die Telefoneinstellungen zu öffnen. Beides wird auf dem Telefon geplant und nirgendwohin geschickt.';
+
+  @override
+  String get exportFull => 'VOLLSTÄNDIGE SICHERUNG';
+
+  @override
+  String get exportFullTitle => 'Vollständige Sicherung';
+
+  @override
+  String exportFullBody(String size) {
+    return 'Dieses Archiv ist das Trainingsprotokoll plus angehängte Dokumente ($size). Teile es, damit eine Kopie nicht nur auf dem Telefon liegt. Die Erinnerung alle vier Wochen schickt weiter die kleinere Trainingssicherung.';
+  }
+
+  @override
+  String get exportFullShareText => 'Vollständige IronVibe-Sicherung';
+
+  @override
+  String get backupPairHint =>
+      'Die Trainingssicherung ist das Protokoll. Die vollständige Sicherung fügt angehängte Dokumente hinzu.';
+
+  @override
+  String get clientDocumentsTitle => 'DOKUMENTE';
+
+  @override
+  String get clientDocumentsEmpty =>
+      'Noch keine Dateien. Hänge ein PDF oder ein Foto an — Körperanalyse, Laborwerte oder etwas anderes zu diesem Kunden.';
+
+  @override
+  String get clientDocumentsAttach => 'DATEI ANHÄNGEN';
+
+  @override
+  String get clientDocumentsMissingTitle =>
+      'Datei ist nicht auf diesem Telefon';
+
+  @override
+  String get clientDocumentsMissingBody =>
+      'Der Name bleibt in der Trainingssicherung. Die Datei selbst ist nur in der vollständigen Sicherung.';
+
+  @override
+  String get clientDocumentsTooLarge => 'Diese Datei ist größer als 32 MB.';
+
+  @override
+  String get clientDocumentsUnsupported => 'Hänge ein PDF oder ein Bild an.';
+
+  @override
+  String get clientDocumentsOpenFailed =>
+      'Auf diesem Telefon kann keine App diese Datei öffnen.';
+
+  @override
+  String get clientDocumentsDeleteTitle => 'Datei entfernen?';
+
+  @override
+  String get clientDocumentsDeleteBody =>
+      'Sie wird von diesem Telefon gelöscht.';
 
   @override
   String get syncStatusOnDevice => 'Auf diesem Telefon gespeichert';

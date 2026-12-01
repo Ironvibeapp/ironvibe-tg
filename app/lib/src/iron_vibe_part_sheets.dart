@@ -9,7 +9,8 @@ part of 'package:fitness_app/main.dart';
 /// Rows with a known session id replace that workout. Rows without an id
 /// update the only workout of that client on that day, or are added. Workouts
 /// missing from the file stay. Client name, goal, and notes come from the
-/// first filled row. The JSON backup is still the full copy.
+/// first filled row. A leading signpost column and blank rows group the
+/// sheet for reading. Import ignores both, so they never change stored data.
 
 enum IronVibeSheetRejection {
   notASheet,
@@ -48,6 +49,24 @@ class IronVibeSheetImportPlan {
     _commit?.call();
   }
 }
+
+/// Not a data field. The export puts scan labels here; import never maps it.
+const String _kSheetSignField = 'sign';
+
+const Map<String, String> _kSectionWord = {
+  'en': 'Section',
+  'ru': 'Раздел',
+  'uk': 'Розділ',
+  'de': 'Abschnitt',
+  'es': 'Bloque',
+  'fr': 'Repère',
+  'it': 'Blocco',
+  'pt': 'Bloco',
+  'pl': 'Blok',
+  'zh': '分区',
+  'hi': 'खंड',
+  'ar': 'قسم',
+};
 
 const List<String> _kCoachColumns = [
   'date',
@@ -484,9 +503,13 @@ String ironVibeBuildSheetCsv({
 }) {
   final lang = _kSheetLabels.containsKey(languageCode) ? languageCode : 'en';
   final labels = _kSheetLabels[lang]!;
-  final columns = coach ? _kCoachColumns : _kPersonalColumns;
+  final dataColumns = coach ? _kCoachColumns : _kPersonalColumns;
+  final columns = [_kSheetSignField, ...dataColumns];
   final rows = <List<String>>[
-    [for (final column in columns) labels[column]!],
+    [
+      _kSectionWord[lang] ?? _kSectionWord['en']!,
+      for (final column in dataColumns) labels[column]!,
+    ],
   ];
   if (coach) {
     rows.addAll(_coachSheetRows(columns, lang));
@@ -515,12 +538,25 @@ List<List<String>> _coachSheetRows(List<String> columns, String lang) {
             .where((s) => !ironVibeTrainerSessionIsAbandonedStub(s))
             .toList()
           ..sort((a, b) => a.dateTime.compareTo(b.dateTime));
+    _startSheetBlock(
+      rows,
+      columns,
+      _clientSign(client.name, client.lastName, client.goal),
+    );
     if (sessions.isEmpty) {
       rows.add(_profileRow(columns, client));
       continue;
     }
-    for (final session in sessions) {
+    for (var i = 0; i < sessions.length; i++) {
+      final session = sessions[i];
       owned.add(session);
+      if (i > 0) rows.add(_blankSheetRow(columns));
+      rows.add(
+        _sheetBanner(
+          columns,
+          _sessionSign(session.dateTime, session.note),
+        ),
+      );
       rows.addAll(_sessionRows(columns, lang, session, client));
     }
   }
@@ -530,8 +566,30 @@ List<List<String>> _coachSheetRows(List<String> columns, String lang) {
           .where((s) => !ironVibeTrainerSessionIsAbandonedStub(s))
           .toList()
         ..sort((a, b) => a.dateTime.compareTo(b.dateTime));
+  final orphanGroups = <String, List<TrainerSession>>{};
+  final orphanOrder = <String>[];
   for (final session in orphans) {
-    rows.addAll(_sessionRows(columns, lang, session, null));
+    final title = _clientSign(
+      session.clientName,
+      session.clientLastName,
+      '',
+    );
+    orphanGroups.putIfAbsent(title, () {
+      orphanOrder.add(title);
+      return <TrainerSession>[];
+    }).add(session);
+  }
+  for (final title in orphanOrder) {
+    final sessions = orphanGroups[title]!;
+    _startSheetBlock(rows, columns, title);
+    for (var i = 0; i < sessions.length; i++) {
+      final session = sessions[i];
+      if (i > 0) rows.add(_blankSheetRow(columns));
+      rows.add(
+        _sheetBanner(columns, _sessionSign(session.dateTime, session.note)),
+      );
+      rows.addAll(_sessionRows(columns, lang, session, null));
+    }
   }
   return rows;
 }
@@ -540,9 +598,50 @@ List<List<String>> _personalSheetRows(List<String> columns, String lang) {
   final logs = [...workoutHistory]..sort((a, b) => a.date.compareTo(b.date));
   final rows = <List<String>>[];
   for (final log in logs) {
+    _startSheetBlock(rows, columns, _sessionSign(log.date, ''));
     rows.addAll(_workoutRows(columns, lang, log));
   }
   return rows;
+}
+
+void _startSheetBlock(
+  List<List<String>> rows,
+  List<String> columns,
+  String title,
+) {
+  rows.add(_blankSheetRow(columns));
+  rows.add(_sheetBanner(columns, title));
+}
+
+List<String> _blankSheetRow(List<String> columns) =>
+    List<String>.filled(columns.length, '');
+
+List<String> _sheetBanner(List<String> columns, String title) =>
+    _cells(columns, {_kSheetSignField: title});
+
+String _clientSign(String name, String lastName, String goal) {
+  final title = ironVibeClientDisplayName(name, lastName: lastName);
+  return _joinSign(title.isEmpty ? name.trim() : title, _oneLine(goal, 60));
+}
+
+String _sessionSign(DateTime when, String note) {
+  final stamp = '${_formatSheetDate(when)}  ${_formatSheetTime(when)}';
+  return _joinSign(stamp, _oneLine(note, 80));
+}
+
+String _joinSign(String title, String extra) {
+  if (extra.isEmpty) return title;
+  return '$title  ·  $extra';
+}
+
+String _oneLine(String raw, int max) {
+  final line = raw
+      .split(RegExp(r'\r?\n'))
+      .first
+      .trim()
+      .replaceAll(RegExp(r'\s+'), ' ');
+  if (line.isEmpty || line.length <= max) return line;
+  return '${line.substring(0, max - 1)}…';
 }
 
 List<String> _profileRow(List<String> columns, Client client) {
@@ -605,7 +704,13 @@ List<List<String>> _exerciseRows(
     ];
   }
   final rows = <List<String>>[];
-  for (final exercise in exercises) {
+  for (
+    var exerciseIndex = 0;
+    exerciseIndex < exercises.length;
+    exerciseIndex++
+  ) {
+    final exercise = exercises[exerciseIndex];
+    if (exerciseIndex > 0) rows.add(_blankSheetRow(columns));
     final cardio = exercise.isCardio || exercise.sets.any((s) => s.isCardio);
     final typeWord = cardio
         ? (_kCardioWord[lang] ?? 'cardio')
@@ -614,6 +719,7 @@ List<List<String>> _exerciseRows(
       rows.add(
         _cells(columns, {
           ...shared,
+          _kSheetSignField: exercise.name,
           'exercise': exercise.name,
           'type': typeWord,
           'exercise_note': exercise.note,
@@ -626,6 +732,7 @@ List<List<String>> _exerciseRows(
       rows.add(
         _cells(columns, {
           ...shared,
+          if (i == 0) _kSheetSignField: exercise.name,
           'exercise': exercise.name,
           'type': typeWord,
           'set': '${i + 1}',

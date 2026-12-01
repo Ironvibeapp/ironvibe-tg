@@ -763,7 +763,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteClientMsg.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to delete this client? All their future workouts will be removed.'**
+  /// **'Are you sure you want to delete this client? All their future workouts will be removed. Documents attached on this phone are deleted too.'**
   String get deleteClientMsg;
 
   /// No description provided for @noClientsTitle.
@@ -2647,7 +2647,7 @@ abstract class AppLocalizations {
   /// No description provided for @instructionNavImportExportDesc.
   ///
   /// In en, this message translates to:
-  /// **'Export packs history, the exercise list, favorites, group tags, clients, and the schedule into one JSON file. Import merges the file into current data and skips duplicates — nothing is wiped. A coach backup is separate from a personal one.'**
+  /// **'There are two backups. The workout backup is one JSON file: history, exercises, favorites, group tags, clients, the schedule, and the names of attached documents — not the documents themselves. The full backup is a zip of that journal plus the files. Import merges either file into current data and skips duplicates — nothing is wiped. A coach backup is separate from a personal one.'**
   String get instructionNavImportExportDesc;
 
   /// No description provided for @instructionBackupNudgeTitle.
@@ -2659,7 +2659,7 @@ abstract class AppLocalizations {
   /// No description provided for @instructionBackupNudgeDesc.
   ///
   /// In en, this message translates to:
-  /// **'Data lives on this device only: no accounts, no cloud. Every four weeks the app offers to save a copy — if the phone is lost, history comes back only from that file.'**
+  /// **'Data lives on this device only: no accounts, no cloud. Every four weeks the app offers to share a workout backup — if the phone is lost, history comes back only from a file you saved. Attached documents are not in that reminder; they travel only in a full backup.'**
   String get instructionBackupNudgeDesc;
 
   /// No description provided for @instructionTrainerIntro.
@@ -2677,7 +2677,7 @@ abstract class AppLocalizations {
   /// No description provided for @instructionClientsDesc.
   ///
   /// In en, this message translates to:
-  /// **'A list with the goal, last session, and next session. The card holds goal, weight, height, and private coach notes. The name is set at creation and cannot be changed later.'**
+  /// **'A list with the goal, last session, and next session. The card holds goal, weight, height, private coach notes, and attached documents (a PDF or a photo). Documents stay on this phone until you share a full backup. The name is set at creation and cannot be changed later.'**
   String get instructionClientsDesc;
 
   /// No description provided for @instructionClientProfileTitle.
@@ -2851,7 +2851,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupNudgeBody.
   ///
   /// In en, this message translates to:
-  /// **'Your data lives only on this device. If it is lost or storage fails, that history is gone. Share a copy now, or postpone for 28 days.'**
+  /// **'Your data lives only on this device. If it is lost or storage fails, that history is gone. Share a workout backup now, or postpone for 28 days. Attached documents are not in this file — they go out only with a full backup.'**
   String get backupNudgeBody;
 
   /// No description provided for @backupNudgeShare.
@@ -3019,7 +3019,7 @@ abstract class AppLocalizations {
   /// No description provided for @sheetExportBody.
   ///
   /// In en, this message translates to:
-  /// **'A spreadsheet opens in the share menu. Open it in Google Sheets or Excel, edit it at home, then download CSV and import it here. Keep the id columns so workouts already on the phone update instead of being copied again. The JSON backup is still the full copy.'**
+  /// **'A spreadsheet opens in the share menu. Open it in Google Sheets or Excel, edit it at home, then download CSV and import it here. Keep the id columns so workouts already on the phone update instead of being copied again. The first column and the blank rows are only signposts — a client, a date, an exercise. Import skips them, so type edits in the other columns. The workout backup is the journal. Attached documents travel only in the full backup.'**
   String get sheetExportBody;
 
   /// No description provided for @sheetExportShare.
@@ -3097,7 +3097,7 @@ abstract class AppLocalizations {
   /// No description provided for @instructionSheetDesc.
   ///
   /// In en, this message translates to:
-  /// **'Statistics can share a spreadsheet for Google Sheets or Excel. Edit the sets at home, download CSV, and import it back. Keep the id columns, and keep each exercise\'s rows together in order. A workout in the file replaces its sets. Workouts missing from the file stay. A client\'s name, goal, and notes come from the first filled row. The exercise note and the session note come back with the file. A file without those columns does not erase notes already on the phone. JSON is still the full backup.'**
+  /// **'Statistics can share a spreadsheet for Google Sheets or Excel. Edit the sets at home, download CSV, and import it back. Keep the id columns, and keep each exercise\'s rows together in order. The first column and the blank rows are signposts; import skips them. A workout in the file replaces its sets. Workouts missing from the file stay. A client\'s name, goal, and notes come from the first filled row. The exercise note and the session note come back with the file. A file without those columns does not erase notes already on the phone. The workout backup is the journal. Attached documents travel only in the full backup.'**
   String get instructionSheetDesc;
 
   /// No description provided for @remindBeforePrefix.
@@ -3195,6 +3195,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The evening before a day with workouts, at 21:00, the app says how many sessions are tomorrow and when the first one starts. Your own future workouts and client sessions both count. A separate alarm stays off until you turn it on while choosing the time — from 10 minutes to 2 hours before. If notifications are off, the app offers to open the phone settings. Both reminders stay on the phone and are not sent anywhere.'**
   String get instructionReminderDesc;
+
+  /// No description provided for @exportFull.
+  ///
+  /// In en, this message translates to:
+  /// **'FULL BACKUP'**
+  String get exportFull;
+
+  /// No description provided for @exportFullTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Full backup'**
+  String get exportFullTitle;
+
+  /// No description provided for @exportFullBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This archive is the workout journal plus attached documents ({size}). Share it to keep a copy off this phone. The reminder every four weeks still sends the smaller workout backup.'**
+  String exportFullBody(String size);
+
+  /// No description provided for @exportFullShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'IronVibe full backup'**
+  String get exportFullShareText;
+
+  /// No description provided for @backupPairHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout backup is the journal. Full backup adds attached documents.'**
+  String get backupPairHint;
+
+  /// No description provided for @clientDocumentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'DOCUMENTS'**
+  String get clientDocumentsTitle;
+
+  /// No description provided for @clientDocumentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No files yet. Attach a PDF or a photo — a body scan, labs, or anything else for this client.'**
+  String get clientDocumentsEmpty;
+
+  /// No description provided for @clientDocumentsAttach.
+  ///
+  /// In en, this message translates to:
+  /// **'ATTACH FILE'**
+  String get clientDocumentsAttach;
+
+  /// No description provided for @clientDocumentsMissingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'File is not on this phone'**
+  String get clientDocumentsMissingTitle;
+
+  /// No description provided for @clientDocumentsMissingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The name stays in the workout backup. The document itself is only in a full backup.'**
+  String get clientDocumentsMissingBody;
+
+  /// No description provided for @clientDocumentsTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is over 32 MB.'**
+  String get clientDocumentsTooLarge;
+
+  /// No description provided for @clientDocumentsUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach a PDF or an image.'**
+  String get clientDocumentsUnsupported;
+
+  /// No description provided for @clientDocumentsOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on this phone can open this file.'**
+  String get clientDocumentsOpenFailed;
+
+  /// No description provided for @clientDocumentsDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this file?'**
+  String get clientDocumentsDeleteTitle;
+
+  /// No description provided for @clientDocumentsDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be deleted from this phone.'**
+  String get clientDocumentsDeleteBody;
 
   /// No description provided for @syncStatusOnDevice.
   ///

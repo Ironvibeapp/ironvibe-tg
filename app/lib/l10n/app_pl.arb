@@ -107,7 +107,7 @@
   "removeExerciseFromWorkout": "Usun cwiczenie",
   "removeExerciseFromWorkoutConfirm": "Usunac to cwiczenie z treningu? Tej akcji nie mozna cofnac.",
   "deleteClientTitle": "USUN KLIENTA",
-  "deleteClientMsg": "Czy na pewno usunac tego klienta? Wszystkie jego przyszle treningi zostana usuniete.",
+  "deleteClientMsg": "Czy na pewno usunac tego klienta? Wszystkie jego przyszle treningi zostana usuniete. Zalaczone dokumenty na tym telefonie tez zostana usuniete.",
   "noClientsTitle": "BRAK KLIENTOW",
   "noClientsMsg": "Najpierw dodaj klientow w menu Klienci.",
   "newClient": "NOWY KLIENT",
@@ -421,7 +421,7 @@
   "instructionStatsDesc": "Ikona wykresu w nagłówku ekranu treningów albo trenera: ile sesji było w miesiącu, w roku i w ogóle. W trybie trenera — jeszcze podział na klientów.",
   "instructionSectionBackup": "Kopia zapasowa",
   "instructionNavImportExportTitle": "Eksport i import",
-  "instructionNavImportExportDesc": "Eksport składa do jednego pliku JSON historię, listę ćwiczeń, ulubione, znaczniki grup, klientów i grafik. Import miesza plik z bieżącymi danymi i pomija duplikaty — nic nie jest nadpisywane. Kopia trenera jest oddzielona od osobistej.",
+  "instructionNavImportExportDesc": "Eksport składa do jednego pliku JSON historię, listę ćwiczeń, ulubione, znaczniki grup, klientów i grafik. Import miesza plik z bieżącymi danymi i pomija duplikaty — nic nie jest nadpisywane. Kopia trenera jest oddzielona od osobistej. Załączone dokumenty są tylko w pełnej kopii.",
   "instructionBackupNudgeTitle": "Przypomnienie o kopii",
   "instructionBackupNudgeDesc": "Dane żyją tylko na tym urządzeniu: bez kont i chmury. Co cztery tygodnie aplikacja zaproponuje zapisać kopię — jeśli telefon zginie, historia wróci tylko z pliku.",
   "instructionTrainerIntro": "«Trenuję innych» to osobny obszar do pracy z ludźmi: klienci, grafik i własna historia na każdego. Osobiste treningi i dane trenera się nie przecinają.",
@@ -455,7 +455,7 @@
   "deloadNudgeLater": "Nie teraz",
   "deloadNudgeOk": "Rozumiem",
   "backupNudgeTitle": "Zapisać kopię?",
-  "backupNudgeBody": "Dane są tylko na tym urządzeniu. Jeśli je zgubisz albo padnie pamięć, historia zniknie. Udostępnij kopię teraz albo odłóż o 28 dni.",
+  "backupNudgeBody": "Dane są tylko na tym urządzeniu. Jeśli je zgubisz albo padnie pamięć, historia zniknie. Udostępnij teraz kopię treningów albo odłóż o 28 dni. Załączonych dokumentów w tym pliku nie ma.",
   "backupNudgeShare": "Udostępnij",
   "backupNudgeLater": "Później",
   "rhythmInsightTitle": "Rytm treningów",
@@ -483,7 +483,7 @@
   "sheetExportButton": "GOOGLE SHEETS",
   "sheetImportButton": "IMPORTUJ ARKUSZ",
   "sheetExportTitle": "Google Sheets",
-  "sheetExportBody": "W menu udostępniania otworzy się arkusz. Otwórz go w Google Sheets lub Excelu, popraw w domu, pobierz CSV i zaimportuj tutaj. Zostaw kolumny id, żeby treningi już obecne w telefonie zostały zaktualizowane, a nie skopiowane ponownie. Kopia JSON nadal jest pełną kopią.",
+  "sheetExportBody": "W menu udostępniania otworzy się arkusz. Otwórz go w Google Sheets lub Excelu, popraw w domu, pobierz CSV i zaimportuj tutaj. Zostaw kolumny id, żeby treningi już obecne w telefonie zostały zaktualizowane, a nie skopiowane ponownie. Pierwsza kolumna i puste wiersze to tylko drogowskazy. Import je pomija. Kopia treningów to dziennik. Załączone dokumenty jadą tylko w pełnej kopii.",
   "sheetExportShare": "Udostępnij arkusz",
   "sheetShareText": "Arkusz IronVibe",
   "sheetImportInvalid": "Ten plik nie jest arkuszem IronVibe.",
@@ -492,29 +492,11 @@
   "sheetImportCoachFile": "To arkusz trenera. Zaimportuj go w trybie trenowania innych.",
   "sheetImportNothing": "Nie ma czego zmieniać. Wiersze już się zgadzają albo część pominięto, bo jednego dnia jest kilka treningów, a brakuje kolumny id.",
   "sheetImportPreview": "Treningi do aktualizacji: {updated}. Treningi do dodania: {added}. Klienci do dodania: {clientsAdded}. Klienci do aktualizacji: {clientsUpdated}. Pominięte wiersze: {skipped}. Treningów spoza pliku nie ruszamy. Trening z pliku zastępuje swoje serie.",
-  "@sheetImportPreview": {
-    "placeholders": {
-      "updated": {
-        "type": "int"
-      },
-      "added": {
-        "type": "int"
-      },
-      "clientsAdded": {
-        "type": "int"
-      },
-      "clientsUpdated": {
-        "type": "int"
-      },
-      "skipped": {
-        "type": "int"
-      }
-    }
-  },
+  "@sheetImportPreview": {"placeholders": {"updated": {"type": "int"}, "added": {"type": "int"}, "clientsAdded": {"type": "int"}, "clientsUpdated": {"type": "int"}, "skipped": {"type": "int"}}},
   "sheetImportConfirm": "Importuj",
   "sheetImportSuccess": "Arkusz zaimportowany",
   "instructionSheetTitle": "Google Sheets",
-  "instructionSheetDesc": "W statystykach można udostępnić arkusz do Google Sheets lub Excela. Popraw serie w domu, pobierz CSV i zaimportuj z powrotem. Zostaw kolumny id i trzymaj wiersze jednego ćwiczenia razem, po kolei. Trening z pliku zastępuje swoje serie. Treningów, których w pliku nie ma, nie usuwamy. Imię, cel i notatki klienta bierzemy z pierwszego wypełnionego wiersza. Notatka do ćwiczenia i notatka do treningu wracają razem z plikiem. Plik bez tych kolumn nie kasuje notatek, które już są w telefonie. JSON nadal jest pełną kopią.",
+  "instructionSheetDesc": "W statystykach można udostępnić arkusz do Google Sheets lub Excela. Popraw serie w domu, pobierz CSV i zaimportuj z powrotem. Zostaw kolumny id i trzymaj wiersze jednego ćwiczenia razem, po kolei. Trening z pliku zastępuje swoje serie. Treningów, których w pliku nie ma, nie usuwamy. Imię, cel i notatki klienta bierzemy z pierwszego wypełnionego wiersza. Notatka do ćwiczenia i notatka do treningu wracają razem z plikiem. Plik bez tych kolumn nie kasuje notatek, które już są w telefonie. Pierwsza kolumna i puste wiersze to tylko drogowskazy. Import je pomija. Kopia treningów to dziennik. Załączone dokumenty jadą tylko w pełnej kopii.",
   "remindBeforePrefix": "Powiadom",
   "remindBeforeSuffix": "minut wcześniej",
   "remindPermissionDenied": "Powiadomienia są wyłączone, więc to przypomnienie nie przyjdzie. Można je włączyć w ustawieniach telefonu.",
@@ -531,6 +513,21 @@
   "reminderChannelAlarmDesc": "Sygnał chwilę przed treningiem, który włączysz.",
   "instructionReminderTitle": "Przypomnienia",
   "instructionReminderDesc": "Wieczorem w przeddzień dnia z treningami, o 21:00, aplikacja podaje, ile sesji jest jutro i o której zaczyna się pierwsza. Liczą się i twoje przyszłe treningi, i sesje klientów. Osobny budzik jest wyłączony, dopóki sam go nie włączysz przy wyborze godziny — od 10 minut do 2 godzin. Jeśli powiadomienia są wyłączone, aplikacja zaproponuje otwarcie ustawień telefonu. Oba przypomnienia są ustawiane na telefonie i nigdzie nie wychodzą.",
+  "exportFull": "PEŁNA KOPIA",
+  "exportFullTitle": "Pełna kopia",
+  "exportFullBody": "To archiwum to dziennik treningów plus załączone dokumenty ({size}). Udostępnij je, żeby kopia była nie tylko w telefonie. Przypomnienie co cztery tygodnie nadal wysyła mniejszą kopię, bez dokumentów.",
+  "exportFullShareText": "Pełna kopia IronVibe",
+  "backupPairHint": "Kopia treningów to dziennik. Pełna kopia dodaje załączone dokumenty.",
+  "clientDocumentsTitle": "DOKUMENTY",
+  "clientDocumentsEmpty": "Nie ma jeszcze plików. Dołącz PDF albo zdjęcie: skład ciała, badania albo coś innego tego klienta.",
+  "clientDocumentsAttach": "DOŁĄCZ PLIK",
+  "clientDocumentsMissingTitle": "Pliku nie ma na tym telefonie",
+  "clientDocumentsMissingBody": "Nazwa zostaje w kopii treningów. Sam dokument jest tylko w pełnej kopii.",
+  "clientDocumentsTooLarge": "Ten plik ma ponad 32 MB.",
+  "clientDocumentsUnsupported": "Dołącz PDF albo obraz.",
+  "clientDocumentsOpenFailed": "Na tym telefonie nie ma aplikacji, która otworzy ten plik.",
+  "clientDocumentsDeleteTitle": "Usunąć ten plik?",
+  "clientDocumentsDeleteBody": "Zostanie usunięty z tego telefonu.",
   "syncStatusOnDevice": "Zapisano na tym telefonie",
   "syncStatusSynced": "Zsynchronizowano",
   "syncStatusSyncing": "Synchronizacja…",

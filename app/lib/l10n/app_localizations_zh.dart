@@ -334,7 +334,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deleteClientTitle => '删除客户';
 
   @override
-  String get deleteClientMsg => '确定要删除该客户？其所有未来训练将被移除。';
+  String get deleteClientMsg => '确定要删除该客户？其所有未来训练将被移除。这台手机上附件的文件也会删除。';
 
   @override
   String get noClientsTitle => '暂无客户';
@@ -1337,7 +1337,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get instructionNavImportExportDesc =>
-      '导出把历史、动作列表、收藏、肌群标签、客户和日程打进一个 JSON 文件。导入会并进现有数据并跳过重复 — 不会覆盖。教练备份和个人备份是分开的。';
+      '导出把历史、动作列表、收藏、肌群标签、客户和日程打进一个 JSON 文件。导入会并进现有数据并跳过重复 — 不会覆盖。教练备份和个人备份是分开的。附件只在完整备份里。';
 
   @override
   String get instructionBackupNudgeTitle => '备份提醒';
@@ -1454,7 +1454,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get backupNudgeBody =>
-      '数据只存在这台设备上。如果丢失或存储损坏，训练记录就没了。现在分享一份副本，或推迟 28 天。';
+      '数据只存在这台设备上。如果丢失或存储损坏，训练记录就没了。现在分享一份训练备份，或推迟 28 天。附件不在这个文件里。';
 
   @override
   String get backupNudgeShare => '分享';
@@ -1557,7 +1557,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sheetExportBody =>
-      '分享菜单会打开一份表格。用 Google 表格或 Excel 打开，在家里改好，下载为 CSV，再导入回来。保留 id 列，手机上已有的训练会更新，而不会再复制一份。JSON 备份仍然是完整副本。';
+      '分享菜单会打开一份表格。用 Google 表格或 Excel 打开，在家里改好，下载为 CSV，再导入回来。保留 id 列，手机上已有的训练会更新，而不会再复制一份。第一列和空行只是路标，导入会跳过。训练备份是日志。附件只随完整备份一起带走。';
 
   @override
   String get sheetExportShare => '分享表格';
@@ -1603,7 +1603,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get instructionSheetDesc =>
-      '在统计里可以分享一份表格，用 Google 表格或 Excel 打开。在家里改组数，下载 CSV，再导入回来。保留 id 列，并把每个动作的行按顺序放在一起。文件里的训练会替换它的组数。文件里没有的训练会留下。客户的姓名、目标和备注取自这个人第一行已填写的内容。动作备注和训练备注会随文件回来。没有这些列的文件不会清掉手机上已有的备注。JSON 仍然是完整备份。';
+      '在统计里可以分享一份表格，用 Google 表格或 Excel 打开。在家里改组数，下载 CSV，再导入回来。保留 id 列，并把每个动作的行按顺序放在一起。文件里的训练会替换它的组数。文件里没有的训练会留下。客户的姓名、目标和备注取自这个人第一行已填写的内容。动作备注和训练备注会随文件回来。没有这些列的文件不会清掉手机上已有的备注。第一列和空行只是路标，导入会跳过。训练备份是日志。附件只随完整备份一起带走。';
 
   @override
   String get remindBeforePrefix => '提前';
@@ -1662,6 +1662,53 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get instructionReminderDesc =>
       '有训练的前一天晚上 21:00，应用会说明明天有几次训练、第一次几点开始。自己以后的训练和客户的课都算。训练前的闹钟默认关闭，要在选择时间时自己打开，可设为提前 10 分钟到 2 小时。如果通知是关的，应用会提议打开手机设置。两条提醒都只排在手机上，不会发到别处。';
+
+  @override
+  String get exportFull => '完整备份';
+
+  @override
+  String get exportFullTitle => '完整备份';
+
+  @override
+  String exportFullBody(String size) {
+    return '这个压缩包是训练日志加上附件（$size）。分享它，把副本留在手机之外。每四周的提醒仍然发送不含附件的较小备份。';
+  }
+
+  @override
+  String get exportFullShareText => 'IronVibe 完整备份';
+
+  @override
+  String get backupPairHint => '训练备份是日志。完整备份会带上附件。';
+
+  @override
+  String get clientDocumentsTitle => '文档';
+
+  @override
+  String get clientDocumentsEmpty => '还没有文件。可以附上 PDF 或照片：体成分、化验，或这个客户的其他资料。';
+
+  @override
+  String get clientDocumentsAttach => '添加文件';
+
+  @override
+  String get clientDocumentsMissingTitle => '这台手机上没有该文件';
+
+  @override
+  String get clientDocumentsMissingBody => '文件名留在训练备份里。文件本身只在完整备份中。';
+
+  @override
+  String get clientDocumentsTooLarge => '这个文件超过 32 MB。';
+
+  @override
+  String get clientDocumentsUnsupported => '请添加 PDF 或图片。';
+
+  @override
+  String get clientDocumentsOpenFailed => '这台手机上没有能打开该文件的应用。';
+
+  @override
+  String get clientDocumentsDeleteTitle => '删除这个文件？';
+
+  @override
+  String get clientDocumentsDeleteBody => '它会从这台手机上删除。';
 
   @override
   String get syncStatusOnDevice => '已保存在本机';

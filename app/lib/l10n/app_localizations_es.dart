@@ -349,7 +349,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get deleteClientMsg =>
-      '¿Seguro que quieres eliminar este cliente? Se eliminarán todas sus futuras sesiones.';
+      '¿Seguro que quieres eliminar este cliente? Se eliminarán todas sus futuras sesiones. Los documentos adjuntos en este teléfono también se borran.';
 
   @override
   String get noClientsTitle => 'SIN CLIENTES';
@@ -1398,7 +1398,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get instructionNavImportExportDesc =>
-      'La exportación mete en un JSON el historial, la lista de ejercicios, favoritos, etiquetas de grupo, clientes y la agenda. La importación mezcla el archivo con los datos actuales y salta duplicados — no se borra nada. La copia del entrenador va aparte de la personal.';
+      'La exportación mete en un JSON el historial, la lista de ejercicios, favoritos, etiquetas de grupo, clientes y la agenda. La importación mezcla el archivo con los datos actuales y salta duplicados — no se borra nada. La copia del entrenador va aparte de la personal. Los documentos adjuntos van solo en la copia completa.';
 
   @override
   String get instructionBackupNudgeTitle => 'Recordatorio de copia';
@@ -1517,7 +1517,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get backupNudgeBody =>
-      'Tus datos están solo en este dispositivo. Si lo pierdes o falla el almacenamiento, se pierde el historial. Comparte una copia ahora o pospón 28 días.';
+      'Tus datos están solo en este dispositivo. Si lo pierdes o falla el almacenamiento, se pierde el historial. Comparte ahora la copia de entrenos o pospón 28 días. Los documentos adjuntos no van en ese archivo.';
 
   @override
   String get backupNudgeShare => 'Compartir';
@@ -1625,7 +1625,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sheetExportBody =>
-      'En el menú de compartir se abre una hoja. Ábrela en Google Sheets o Excel, edítala en casa, descárgala como CSV e impórtala aquí. Conserva las columnas de id para que los entrenos que ya están en el teléfono se actualicen y no se copien otra vez. La copia JSON sigue siendo la copia completa.';
+      'En el menú de compartir se abre una hoja. Ábrela en Google Sheets o Excel, edítala en casa, descárgala como CSV e impórtala aquí. Conserva las columnas de id para que los entrenos que ya están en el teléfono se actualicen y no se copien otra vez. La primera columna y las filas en blanco solo orientan. La importación las salta. La copia de entrenos es el diario. Los documentos adjuntos viajan solo en la copia completa.';
 
   @override
   String get sheetExportShare => 'Compartir hoja';
@@ -1673,7 +1673,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get instructionSheetDesc =>
-      'En Estadísticas puedes compartir una hoja para Google Sheets o Excel. Edita las series en casa, descarga CSV e impórtala. Conserva las columnas de id y deja juntas, en orden, las filas de cada ejercicio. Un entreno del archivo sustituye sus series. Los que no están en el archivo se quedan. El nombre, el objetivo y las notas de un cliente salen de su primera fila rellena. La nota del ejercicio y la nota de la sesión vuelven con el archivo. Un archivo sin esas columnas no borra las notas que ya están en el teléfono. JSON sigue siendo la copia completa.';
+      'En Estadísticas puedes compartir una hoja para Google Sheets o Excel. Edita las series en casa, descarga CSV e impórtala. Conserva las columnas de id y deja juntas, en orden, las filas de cada ejercicio. Un entreno del archivo sustituye sus series. Los que no están en el archivo se quedan. El nombre, el objetivo y las notas de un cliente salen de su primera fila rellena. La nota del ejercicio y la nota de la sesión vuelven con el archivo. Un archivo sin esas columnas no borra las notas que ya están en el teléfono. La primera columna y las filas en blanco solo orientan. La importación las salta. La copia de entrenos es el diario. Los documentos adjuntos viajan solo en la copia completa.';
 
   @override
   String get remindBeforePrefix => 'Avisar';
@@ -1737,6 +1737,58 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get instructionReminderDesc =>
       'La víspera de un día con entrenamientos, a las 21:00, la app dice cuántas sesiones hay mañana y a qué hora empieza la primera. Cuentan tus entrenos futuros y las sesiones de clientes. Una alarma sigue apagada hasta que la actives al elegir la hora: de 10 minutos a 2 horas antes. Si las notificaciones están apagadas, la app ofrece abrir los ajustes del teléfono. Las dos se programan en el teléfono y no se envían a ningún sitio.';
+
+  @override
+  String get exportFull => 'COPIA COMPLETA';
+
+  @override
+  String get exportFullTitle => 'Copia completa';
+
+  @override
+  String exportFullBody(String size) {
+    return 'Este archivo es el diario de entrenos más los documentos adjuntos ($size). Compártelo para guardar una copia fuera del teléfono. El recordatorio cada cuatro semanas sigue enviando la copia más pequeña, sin documentos.';
+  }
+
+  @override
+  String get exportFullShareText => 'Copia completa de IronVibe';
+
+  @override
+  String get backupPairHint =>
+      'La copia de entrenos es el diario. La copia completa añade los documentos adjuntos.';
+
+  @override
+  String get clientDocumentsTitle => 'DOCUMENTOS';
+
+  @override
+  String get clientDocumentsEmpty =>
+      'Aún no hay archivos. Adjunta un PDF o una foto: composición corporal, análisis o cualquier otra cosa de este cliente.';
+
+  @override
+  String get clientDocumentsAttach => 'ADJUNTAR ARCHIVO';
+
+  @override
+  String get clientDocumentsMissingTitle =>
+      'El archivo no está en este teléfono';
+
+  @override
+  String get clientDocumentsMissingBody =>
+      'El nombre se queda en la copia de entrenos. El documento en sí solo está en la copia completa.';
+
+  @override
+  String get clientDocumentsTooLarge => 'Este archivo supera los 32 MB.';
+
+  @override
+  String get clientDocumentsUnsupported => 'Adjunta un PDF o una imagen.';
+
+  @override
+  String get clientDocumentsOpenFailed =>
+      'Nada en este teléfono puede abrir este archivo.';
+
+  @override
+  String get clientDocumentsDeleteTitle => '¿Quitar este archivo?';
+
+  @override
+  String get clientDocumentsDeleteBody => 'Se borrará de este teléfono.';
 
   @override
   String get syncStatusOnDevice => 'Guardado en este teléfono';

@@ -107,7 +107,7 @@
   "removeExerciseFromWorkout": "Rimuovi esercizio",
   "removeExerciseFromWorkoutConfirm": "Rimuovere questo esercizio dall'allenamento? Questa azione non può essere annullata.",
   "deleteClientTitle": "ELIMINA CLIENTE",
-  "deleteClientMsg": "Eliminare questo cliente? Tutti i suoi allenamenti futuri saranno rimossi.",
+  "deleteClientMsg": "Eliminare questo cliente? Tutti i suoi allenamenti futuri saranno rimossi. Anche i documenti allegati su questo telefono vengono eliminati.",
   "noClientsTitle": "NESSUN CLIENTE",
   "noClientsMsg": "Aggiungi prima i clienti dal menu «Clienti».",
   "newClient": "NUOVO CLIENTE",
@@ -421,7 +421,7 @@
   "instructionStatsDesc": "L'icona del grafico nell'intestazione della schermata allenamenti o trainer: quante sessioni questo mese, quest'anno e in totale. In modalità trainer anche il dettaglio per cliente.",
   "instructionSectionBackup": "Backup",
   "instructionNavImportExportTitle": "Esporta e importa",
-  "instructionNavImportExportDesc": "L'esportazione mette in un file JSON cronologia, lista esercizi, preferiti, etichette di gruppo, clienti e agenda. L'importazione mescola il file ai dati attuali e salta i duplicati — non si cancella nulla. Il backup trainer è separato da quello personale.",
+  "instructionNavImportExportDesc": "L'esportazione mette in un file JSON cronologia, lista esercizi, preferiti, etichette di gruppo, clienti e agenda. L'importazione mescola il file ai dati attuali e salta i duplicati — non si cancella nulla. Il backup trainer è separato da quello personale. I documenti allegati stanno solo nel backup completo.",
   "instructionBackupNudgeTitle": "Promemoria di copia",
   "instructionBackupNudgeDesc": "I dati vivono solo su questo dispositivo: niente account, niente cloud. Ogni quattro settimane l'app propone di salvare una copia — se il telefono si perde, la cronologia torna solo da quel file.",
   "instructionTrainerIntro": "«Alleno altri» è uno spazio a parte per lavorare con le persone: clienti, agenda e una cronologia per ciascuno. Allenamenti personali e dati trainer non si incrociano.",
@@ -455,7 +455,7 @@
   "deloadNudgeLater": "Non ora",
   "deloadNudgeOk": "Ho capito",
   "backupNudgeTitle": "Salvare una copia?",
-  "backupNudgeBody": "I dati restano solo su questo dispositivo. Se lo perdi o si rompe la memoria, la cronologia sparisce. Condividi una copia ora, o rimanda di 28 giorni.",
+  "backupNudgeBody": "I dati restano solo su questo dispositivo. Se lo perdi o si rompe la memoria, la cronologia sparisce. Condividi ora un backup degli allenamenti, o rimanda di 28 giorni. I documenti allegati non sono in questo file.",
   "backupNudgeShare": "Condividi",
   "backupNudgeLater": "Più tardi",
   "rhythmInsightTitle": "Ritmo di allenamento",
@@ -483,7 +483,7 @@
   "sheetExportButton": "GOOGLE SHEETS",
   "sheetImportButton": "IMPORTA FOGLIO",
   "sheetExportTitle": "Google Sheets",
-  "sheetExportBody": "Nel menu di condivisione si apre un foglio. Aprilo in Google Sheets o Excel, modificalo a casa, scaricalo come CSV e importalo qui. Tieni le colonne id così gli allenamenti già sul telefono si aggiornano e non vengono copiati di nuovo. Il backup JSON resta la copia completa.",
+  "sheetExportBody": "Nel menu di condivisione si apre un foglio. Aprilo in Google Sheets o Excel, modificalo a casa, scaricalo come CSV e importalo qui. Tieni le colonne id così gli allenamenti già sul telefono si aggiornano e non vengono copiati di nuovo. La prima colonna e le righe vuote sono solo segnaposto. L'importazione le salta. Il backup degli allenamenti è il diario. I documenti allegati viaggiano solo nel backup completo.",
   "sheetExportShare": "Condividi foglio",
   "sheetShareText": "Foglio IronVibe",
   "sheetImportInvalid": "Questo file non è un foglio IronVibe.",
@@ -492,29 +492,11 @@
   "sheetImportCoachFile": "Questo è un foglio da trainer. Importalo nella modalità in cui alleni altre persone.",
   "sheetImportNothing": "Niente da cambiare. Le righe coincidono già, oppure alcune sono state saltate perché un giorno ha più allenamenti e manca la colonna id.",
   "sheetImportPreview": "Allenamenti da aggiornare: {updated}. Allenamenti da aggiungere: {added}. Clienti da aggiungere: {clientsAdded}. Clienti da aggiornare: {clientsUpdated}. Righe saltate: {skipped}. Gli allenamenti assenti dal file restano sul telefono. Un allenamento nel file sostituisce le sue serie.",
-  "@sheetImportPreview": {
-    "placeholders": {
-      "updated": {
-        "type": "int"
-      },
-      "added": {
-        "type": "int"
-      },
-      "clientsAdded": {
-        "type": "int"
-      },
-      "clientsUpdated": {
-        "type": "int"
-      },
-      "skipped": {
-        "type": "int"
-      }
-    }
-  },
+  "@sheetImportPreview": {"placeholders": {"updated": {"type": "int"}, "added": {"type": "int"}, "clientsAdded": {"type": "int"}, "clientsUpdated": {"type": "int"}, "skipped": {"type": "int"}}},
   "sheetImportConfirm": "Importa",
   "sheetImportSuccess": "Foglio importato",
   "instructionSheetTitle": "Google Sheets",
-  "instructionSheetDesc": "In Statistiche puoi condividere un foglio per Google Sheets o Excel. Modifica le serie a casa, scarica il CSV e importalo di nuovo. Tieni le colonne id e lascia insieme, in ordine, le righe di ogni esercizio. Un allenamento nel file sostituisce le sue serie. Quelli che mancano nel file restano. Nome, obiettivo e note di un cliente arrivano dalla sua prima riga compilata. La nota sull'esercizio e la nota della sessione tornano con il file. Un file senza quelle colonne non cancella le note già sul telefono. JSON resta il backup completo.",
+  "instructionSheetDesc": "In Statistiche puoi condividere un foglio per Google Sheets o Excel. Modifica le serie a casa, scarica il CSV e importalo di nuovo. Tieni le colonne id e lascia insieme, in ordine, le righe di ogni esercizio. Un allenamento nel file sostituisce le sue serie. Quelli che mancano nel file restano. Nome, obiettivo e note di un cliente arrivano dalla sua prima riga compilata. La nota sull'esercizio e la nota della sessione tornano con il file. Un file senza quelle colonne non cancella le note già sul telefono. La prima colonna e le righe vuote sono solo segnaposto. L'importazione le salta. Il backup degli allenamenti è il diario. I documenti allegati viaggiano solo nel backup completo.",
   "remindBeforePrefix": "Avvisa",
   "remindBeforeSuffix": "minuti prima",
   "remindPermissionDenied": "Le notifiche sono disattivate, quindi questo promemoria non arriverà. Puoi consentirle nelle impostazioni del telefono.",
@@ -531,6 +513,21 @@
   "reminderChannelAlarmDesc": "Un segnale poco prima di un allenamento che hai attivato.",
   "instructionReminderTitle": "Promemoria",
   "instructionReminderDesc": "La sera prima di un giorno con allenamenti, alle 21:00, l'app dice quante sedute ci sono domani e a che ora inizia la prima. Contano i tuoi allenamenti futuri e le sedute dei clienti. Una sveglia resta spenta finché non la attivi scegliendo l'orario: da 10 minuti a 2 ore prima. Se le notifiche sono spente, l'app propone di aprire le impostazioni del telefono. Entrambe restano sul telefono e non vengono inviate da nessuna parte.",
+  "exportFull": "BACKUP COMPLETO",
+  "exportFullTitle": "Backup completo",
+  "exportFullBody": "Questo archivio è il diario degli allenamenti più i documenti allegati ({size}). Condividilo per tenere una copia fuori dal telefono. Il promemoria ogni quattro settimane invia ancora il backup più piccolo, senza documenti.",
+  "exportFullShareText": "Backup completo IronVibe",
+  "backupPairHint": "Il backup degli allenamenti è il diario. Il backup completo aggiunge i documenti allegati.",
+  "clientDocumentsTitle": "DOCUMENTI",
+  "clientDocumentsEmpty": "Nessun file per ora. Allega un PDF o una foto: composizione corporea, analisi o altro per questo cliente.",
+  "clientDocumentsAttach": "ALLEGA FILE",
+  "clientDocumentsMissingTitle": "Il file non è su questo telefono",
+  "clientDocumentsMissingBody": "Il nome resta nel backup degli allenamenti. Il documento stesso è solo nel backup completo.",
+  "clientDocumentsTooLarge": "Questo file supera i 32 MB.",
+  "clientDocumentsUnsupported": "Allega un PDF o un'immagine.",
+  "clientDocumentsOpenFailed": "Nessuna app su questo telefono può aprire il file.",
+  "clientDocumentsDeleteTitle": "Rimuovere questo file?",
+  "clientDocumentsDeleteBody": "Verrà eliminato da questo telefono.",
   "syncStatusOnDevice": "Salvato su questo telefono",
   "syncStatusSynced": "Sincronizzato",
   "syncStatusSyncing": "Sincronizzazione…",
